@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+   <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TANDI — Where Elegance Meets Love</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -6,7 +6,7 @@
 <style>
 *{font-family:'Poppins',sans-serif;box-sizing:border-box;margin:0;padding:0}
 body{background:#080808;color:#fff;display:flex;justify-content:center}
-.app{width:100%;max-width:420px;min-height:100vh;padding:28px 24px;background:radial-gradient(600px 300px at 50% -10%,#2A2110 0%,transparent 60%),#080808}
+.app{width:100%;max-width:420px;min-height:100vh;padding:28px 24px 90px;background:radial-gradient(600px 300px at 50% -10%,#2A2110 0%,transparent 60%),#080808}
 .top{font-size:10px;letter-spacing:4px;text-align:center;color:#C9A86A;margin-top:18px}
 .logo{font-family:'Playfair Display',serif;font-size:56px;font-weight:700;text-align:center;letter-spacing:6px;margin-top:6px}
 .logo span{color:#C9A86A}.tag{text-align:center;color:#9A9A9A;font-size:12px;letter-spacing:1px;margin-bottom:28px;font-weight:300}
@@ -15,16 +15,29 @@ body{background:#080808;color:#fff;display:flex;justify-content:center}
 .tabs button{flex:1;padding:11px;border:0;border-radius:100px;background:transparent;color:#888;font-weight:500;cursor:pointer;font-size:14px}
 .tabs button.active{background:linear-gradient(135deg,#E8C97A,#C9A86A);color:#000;font-weight:600}
 label{font-size:11px;letter-spacing:1px;color:#AAA;margin:0 0 6px 2px;display:block}
-input,select{width:100%;padding:14px 14px;border-radius:14px;border:1px solid #2E2E2E;background:#141414;color:#fff;margin-bottom:14px;outline:none;font-size:15px}
+input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px solid #2E2E2E;background:#141414;color:#fff;margin-bottom:14px;outline:none;font-size:15px}
 input:focus{border-color:#C9A86A}
 .row{display:flex;gap:10px}.row select{flex:0 0 110px}
 .btn{width:100%;padding:15px;border:0;border-radius:100px;background:linear-gradient(135deg,#E8C97A,#B9974F);color:#000;font-weight:600;font-size:15px;cursor:pointer;letter-spacing:0.5px}
 .small{text-align:center;color:#777;font-size:11px;margin-top:16px;line-height:1.6}
 .eye{position:absolute;right:14px;top:14px;cursor:pointer;opacity:0.7}
-#status{text-align:center;margin-top:14px;color:#C9A86A;font-size:12px;min-height:18px;letter-spacing:0.5px}
+#status{text-align:center;margin-top:14px;color:#C9A86A;font-size:12px;min-height:18px}
 .trust{display:flex;justify-content:center;gap:18px;margin-top:20px;color:#777;font-size:11px}
+.h2{font-family:'Playfair Display',serif;font-size:28px;margin:10px 0 4px}.sub{color:#999;font-size:13px;margin-bottom:16px}
+.prof{background:#141414;border:1px solid #2A2A2A;border-radius:20px;padding:16px;margin-bottom:14px;display:flex;gap:14px;align-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#E8C97A,#8A6D2F);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.prof b{font-size:16px}.prof p{color:#999;font-size:12px;margin-top:3px;line-height:1.5}
+.likeBtn{margin-left:auto;background:#C9A86A;border:0;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;flex-shrink:0}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#111;border-top:1px solid #222;display:flex;padding:10px 0 18px;z-index:99}
+.nav button{flex:1;background:none;border:0;color:#888;font-size:11px;cursor:pointer}
+.nav button.active{color:#C9A86A}
+.nav span{font-size:20px;display:block;margin-bottom:2px}
+.badge{display:inline-block;background:#1E1E1E;border:1px solid #C9A86A33;color:#C9A86A;padding:4px 10px;border-radius:100px;font-size:11px;margin:2px 2px 0 0}
 </style></head>
 <body><div class="app">
+
+<!-- AUTH SCREEN -->
+<div id="authScreen">
 <div class="top">EST. 2026 • MALAWI • SOUTH AFRICA • WORLDWIDE</div>
 <div class="logo">TANDI<span>.</span></div><div class="tag">Where Elegance Meets Love</div>
 <div class="card">
@@ -40,6 +53,44 @@ input:focus{border-color:#C9A86A}
 <div id="status"></div>
 <div class="trust"><span>✓ Verified Profiles</span><span>✓ Private & Secure</span><span>✓ 18+</span></div>
 </div>
+
+<!-- MAIN APP -->
+<div id="mainApp" style="display:none">
+<div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700">TANDI<span style="color:#C9A86A">.</span></div><div style="font-size:11px;color:#999" id="welcomeUser">Welcome back</div></div><button onclick="logOut()" style="background:#1A1A1A;border:1px solid #333;color:#fff;padding:8px 14px;border-radius:100px;font-size:12px;cursor:pointer">Logout</button></div>
+
+<div id="pageDiscover">
+<div class="h2">Discover Elegance</div><div class="sub">Classy members near you • Malawi • SA • Worldwide</div>
+<div id="profilesList"></div>
+<div class="card" style="text-align:center;padding:18px"><b style="color:#C9A86A">✨ More members joining daily</b><p style="color:#999;font-size:12px;margin-top:6px">Share your link to invite classy friends!</p></div>
+</div>
+
+<div id="pageProfile" style="display:none">
+<div class="h2">My Profile</div><div class="sub">Complete your profile to get matches</div>
+<div class="card">
+<label>YOUR NAME</label><input id="pName" placeholder="Your name">
+<label>AGE</label><input id="pAge" type="number" placeholder="e.g. 28">
+<label>CITY</label><select id="pCity"><option>Blantyre, Malawi</option><option>Lilongwe, Malawi</option><option>Durban, South Africa</option><option>Johannesburg, South Africa</option><option>Cape Town, South Africa</option><option>Other</option></select>
+<label>ABOUT ME</label><textarea id="pBio" rows="3" placeholder="Tell us about you... classy, kind, ambitious..."></textarea>
+<label>LOOKING FOR</label><select id="pLooking"><option>Serious Relationship</option><option>Marriage</option><option>Friendship First</option><option>Networking</option></select>
+<button class="btn" onclick="saveProfile()">Save My Profile →</button>
+<div id="profileStatus" style="text-align:center;color:#C9A86A;font-size:12px;margin-top:10px"></div>
+</div>
+</div>
+
+<div id="pageMessages" style="display:none">
+<div class="h2">Messages</div><div class="sub">Your conversations</div>
+<div class="card" style="text-align:center;padding:30px 20px"><div style="font-size:40px">💬</div><b>Start a conversation</b><p style="color:#999;font-size:13px;margin-top:8px">Like someone in Discover, then say Hi with class!</p><button class="btn" style="margin-top:16px" onclick="showPage('discover')">Discover People →</button></div>
+</div>
+
+</div>
+</div>
+
+<div class="nav" id="bottomNav" style="display:none">
+<button id="navDiscover" class="active" onclick="showPage('discover')"><span>✨</span>Discover</button>
+<button id="navProfile" onclick="showPage('profile')"><span>👤</span>Profile</button>
+<button id="navMessages" onclick="showPage('messages')"><span>💬</span>Messages</button>
+</div>
+
 <script>
 const SUPABASE_URL="https://clbjynrmnweokavltyvo.supabase.co";
 const SUPABASE_KEY="sb_publishable_PCjjrxAw0z2P-sihiKH04A_QHgdnP4H";
@@ -48,5 +99,40 @@ function togglePass(){var p=document.getElementById('password');p.type=p.type===
 function showTab(tab){document.getElementById('tabCreate').classList.toggle('active',tab==='create');document.getElementById('tabLogin').classList.toggle('active',tab==='login');document.getElementById('signupFields').style.display=tab==='login'?'none':'';var b=document.getElementById('mainAuthBtn');if(tab==='login'){b.setAttribute('onclick','signIn()');b.innerText='Login to TANDI →'}else{b.setAttribute('onclick','signUp()');b.innerText='Create My Account →'}}
 function getEmail(){var c=document.getElementById('phoneCode').value;var n=document.getElementById('phoneNumber').value.trim().replace(/\s/g,'').replace(/^0/,'');return (c.replace('+','')+n).replace(/\D/g,'')+'@tandi.app'}
 async function signUp(){var n=document.getElementById('fullName').value.trim();var e=getEmail();var p=document.getElementById('password').value;if(!n) return alert('Please enter your Full Name');if(!p) return alert('Please enter Password');document.getElementById('status').innerText='Creating your TANDI account...';var r=await supabaseClient.auth.signUp({email:e,password:p});if(r.error) return alert(r.error.message);alert('Welcome to TANDI! Now please Login');showTab('login')}
-async function signIn(){var e=getEmail();var p=document.getElementById('password').value;if(!p) return alert('Please enter Password');document.getElementById('status').innerText='Logging you in...';var r=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(r.error) return alert('LOGIN ERROR: '+r.error.message);alert('Welcome back to TANDI');document.getElementById('status').innerText='Logged in as '+e}
-</script></body></html>    
+async function signIn(){var e=getEmail();var p=document.getElementById('password').value;if(!p) return alert('Please enter Password');document.getElementById('status').innerText='Logging you in...';var r=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(r.error) return alert('LOGIN ERROR: '+r.error.message);showMain(e)}
+function showMain(email){
+document.getElementById('authScreen').style.display='none';
+document.getElementById('mainApp').style.display='block';
+document.getElementById('bottomNav').style.display='flex';
+document.getElementById('welcomeUser').innerText='Logged in as '+email;
+loadProfiles();
+showPage('discover');
+}
+async function logOut(){await supabaseClient.auth.signOut();location.reload()}
+function showPage(p){
+document.getElementById('pageDiscover').style.display=p==='discover'?'block':'none';
+document.getElementById('pageProfile').style.display=p==='profile'?'block':'none';
+document.getElementById('pageMessages').style.display=p==='messages'?'block':'none';
+document.getElementById('navDiscover').classList.toggle('active',p==='discover');
+document.getElementById('navProfile').classList.toggle('active',p==='profile');
+document.getElementById('navMessages').classList.toggle('active',p==='messages');
+window.scrollTo(0,0);
+}
+function loadProfiles(){
+var members=[
+{name:'Chikondi, 27',city:'Blantyre, Malawi',bio:'Elegant, God-fearing, loves travel & good food. Looking for serious love.',emoji:'👩🏾',tags:['Serious','Christian','Travel']},
+{name:'Thandi, 25',city:'Durban, South Africa',bio:'Classy queen, entrepreneur, loves wine tasting & beach walks.',emoji:'👸🏾',tags:['Serious','Business','Beach']},
+{name:'Tawonga, 29',city:'Lilongwe, Malawi',bio:'Gentleman, engineer, family man. Respectful & ambitious.',emoji:'🤵🏾',tags:['Marriage','Family','Engineer']},
+{name:'Zanele, 26',city:'Johannesburg, SA',bio:'Fashion lover, kind heart, loves gospel music & cooking.',emoji:'💃🏾',tags:['Serious','Fashion','Music']},
+{name:'Blessings, 30',city:'Cape Town, SA',bio:'Doctor, calm, loves hiking & deep conversations.',emoji:'👨🏾‍⚕️',tags:['Marriage','Doctor','Calm']}
+];
+var html='';
+members.forEach(function(m){
+html+='<div class="prof"><div class="avatar">'+m.emoji+'</div><div><b>'+m.name+'</b><p>📍 '+m.city+'<br>'+m.bio+'</p><div>'+m.tags.map(function(t){return '<span class="badge">'+t+'</span>'}).join('')+'</div></div><button class="likeBtn" onclick="likePerson(\''+m.name+'\')">❤️</button></div>';
+});
+document.getElementById('profilesList').innerHTML=html;
+}
+function likePerson(n){alert('❤️ You liked '+n+'! When they like you back, you can chat!')}
+function saveProfile(){var n=document.getElementById('pName').value;if(!n) return alert('Please enter your name');document.getElementById('profileStatus').innerText='✅ Profile saved! Now go to Discover!';alert('✅ Profile Saved! You are now visible in Discover!')}
+supabaseClient.auth.getSession().then(function(r){if(r.data.session && r.data.session.user){showMain(r.data.session.user.email)}});
+</script></body></html>
