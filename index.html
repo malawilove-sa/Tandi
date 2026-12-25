@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TANDI — Where Elegance Meets Love</title>
@@ -42,12 +41,12 @@ input:focus{border-color:#C9A86A}
 <div class="trust"><span>✓ Verified Profiles</span><span>✓ Private & Secure</span><span>✓ 18+</span></div>
 </div>
 <script>
-const SUPABASE_URL="YOUR_SUPABASE_URL";
-const SUPABASE_KEY="YOUR_SUPABASE_KEY";
+const SUPABASE_URL="https://clbjynrmnweokavltyvo.supabase.co";
+const SUPABASE_KEY="sb_publishable_PCjjrxAw0z2P-sihiKH04A_QHgdnP4H";
 const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 function togglePass(){var p=document.getElementById('password');p.type=p.type==='password'?'text':'password'}
 function showTab(tab){document.getElementById('tabCreate').classList.toggle('active',tab==='create');document.getElementById('tabLogin').classList.toggle('active',tab==='login');document.getElementById('signupFields').style.display=tab==='login'?'none':'';var b=document.getElementById('mainAuthBtn');if(tab==='login'){b.setAttribute('onclick','signIn()');b.innerText='Login to TANDI →'}else{b.setAttribute('onclick','signUp()');b.innerText='Create My Account →'}}
 function getEmail(){var c=document.getElementById('phoneCode').value;var n=document.getElementById('phoneNumber').value.trim().replace(/\s/g,'').replace(/^0/,'');return (c.replace('+','')+n).replace(/\D/g,'')+'@tandi.app'}
 async function signUp(){var n=document.getElementById('fullName').value.trim();var e=getEmail();var p=document.getElementById('password').value;if(!n) return alert('Please enter your Full Name');if(!p) return alert('Please enter Password');document.getElementById('status').innerText='Creating your TANDI account...';var r=await supabaseClient.auth.signUp({email:e,password:p});if(r.error) return alert(r.error.message);alert('Welcome to TANDI! Now please Login');showTab('login')}
 async function signIn(){var e=getEmail();var p=document.getElementById('password').value;if(!p) return alert('Please enter Password');document.getElementById('status').innerText='Logging you in...';var r=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(r.error) return alert('LOGIN ERROR: '+r.error.message);alert('Welcome back to TANDI');document.getElementById('status').innerText='Logged in as '+e}
-</script></body></html>
+</script></body></html>    
