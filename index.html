@@ -1,1 +1,53 @@
 
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TANDI — Where Elegance Meets Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{font-family:'Poppins',sans-serif;box-sizing:border-box;margin:0;padding:0}
+body{background:#080808;color:#fff;display:flex;justify-content:center}
+.app{width:100%;max-width:420px;min-height:100vh;padding:28px 24px;background:radial-gradient(600px 300px at 50% -10%,#2A2110 0%,transparent 60%),#080808}
+.top{font-size:10px;letter-spacing:4px;text-align:center;color:#C9A86A;margin-top:18px}
+.logo{font-family:'Playfair Display',serif;font-size:56px;font-weight:700;text-align:center;letter-spacing:6px;margin-top:6px}
+.logo span{color:#C9A86A}.tag{text-align:center;color:#9A9A9A;font-size:12px;letter-spacing:1px;margin-bottom:28px;font-weight:300}
+.card{background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,106,0.25);border-radius:24px;padding:24px;backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,0.5)}
+.tabs{display:flex;background:#1A1A1A;border-radius:100px;padding:4px;margin-bottom:20px}
+.tabs button{flex:1;padding:11px;border:0;border-radius:100px;background:transparent;color:#888;font-weight:500;cursor:pointer;font-size:14px}
+.tabs button.active{background:linear-gradient(135deg,#E8C97A,#C9A86A);color:#000;font-weight:600}
+label{font-size:11px;letter-spacing:1px;color:#AAA;margin:0 0 6px 2px;display:block}
+input,select{width:100%;padding:14px 14px;border-radius:14px;border:1px solid #2E2E2E;background:#141414;color:#fff;margin-bottom:14px;outline:none;font-size:15px}
+input:focus{border-color:#C9A86A}
+.row{display:flex;gap:10px}.row select{flex:0 0 110px}
+.btn{width:100%;padding:15px;border:0;border-radius:100px;background:linear-gradient(135deg,#E8C97A,#B9974F);color:#000;font-weight:600;font-size:15px;cursor:pointer;letter-spacing:0.5px}
+.small{text-align:center;color:#777;font-size:11px;margin-top:16px;line-height:1.6}
+.eye{position:absolute;right:14px;top:14px;cursor:pointer;opacity:0.7}
+#status{text-align:center;margin-top:14px;color:#C9A86A;font-size:12px;min-height:18px;letter-spacing:0.5px}
+.trust{display:flex;justify-content:center;gap:18px;margin-top:20px;color:#777;font-size:11px}
+</style></head>
+<body><div class="app">
+<div class="top">EST. 2026 • MALAWI • SOUTH AFRICA • WORLDWIDE</div>
+<div class="logo">TANDI<span>.</span></div><div class="tag">Where Elegance Meets Love</div>
+<div class="card">
+<div class="tabs"><button id="tabCreate" class="active" onclick="showTab('create')">Create Account</button><button id="tabLogin" onclick="showTab('login')">Login</button></div>
+<div id="signupFields"><label>FULL NAME</label><input id="fullName" placeholder="e.g. Chikondi Banda"></div>
+<label>PHONE NUMBER</label>
+<div class="row"><select id="phoneCode"><option value="+265">+265 • Malawi</option><option value="+27">+27 • South Africa</option><option value="+260">+260 • Zambia</option><option value="+263">+263 • Zimbabwe</option><option value="+254">+254 • Kenya</option><option value="+234">+234 • Nigeria</option><option value="+44">+44 • UK</option><option value="+1">+1 • USA</option></select><input id="phoneNumber" placeholder="Phone Number" type="tel"></div>
+<label>PASSWORD</label>
+<div style="position:relative"><input id="password" type="password" placeholder="••••••••"><span class="eye" onclick="togglePass()">👁️</span></div>
+<button id="mainAuthBtn" class="btn" onclick="signUp()">Create My Account →</button>
+<div class="small">By continuing, you agree to our Terms & Privacy Policy.<br>Members must be 18 years or older.</div>
+</div>
+<div id="status"></div>
+<div class="trust"><span>✓ Verified Profiles</span><span>✓ Private & Secure</span><span>✓ 18+</span></div>
+</div>
+<script>
+const SUPABASE_URL="YOUR_SUPABASE_URL";
+const SUPABASE_KEY="YOUR_SUPABASE_KEY";
+const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function togglePass(){var p=document.getElementById('password');p.type=p.type==='password'?'text':'password'}
+function showTab(tab){document.getElementById('tabCreate').classList.toggle('active',tab==='create');document.getElementById('tabLogin').classList.toggle('active',tab==='login');document.getElementById('signupFields').style.display=tab==='login'?'none':'';var b=document.getElementById('mainAuthBtn');if(tab==='login'){b.setAttribute('onclick','signIn()');b.innerText='Login to TANDI →'}else{b.setAttribute('onclick','signUp()');b.innerText='Create My Account →'}}
+function getEmail(){var c=document.getElementById('phoneCode').value;var n=document.getElementById('phoneNumber').value.trim().replace(/\s/g,'').replace(/^0/,'');return (c.replace('+','')+n).replace(/\D/g,'')+'@tandi.app'}
+async function signUp(){var n=document.getElementById('fullName').value.trim();var e=getEmail();var p=document.getElementById('password').value;if(!n) return alert('Please enter your Full Name');if(!p) return alert('Please enter Password');document.getElementById('status').innerText='Creating your TANDI account...';var r=await supabaseClient.auth.signUp({email:e,password:p});if(r.error) return alert(r.error.message);alert('Welcome to TANDI! Now please Login');showTab('login')}
+async function signIn(){var e=getEmail();var p=document.getElementById('password').value;if(!p) return alert('Please enter Password');document.getElementById('status').innerText='Logging you in...';var r=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(r.error) return alert('LOGIN ERROR: '+r.error.message);alert('Welcome back to TANDI');document.getElementById('status').innerText='Logged in as '+e}
+</script></body></html>
