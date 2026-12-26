@@ -99,35 +99,7 @@ input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px soli
 <div id="profileStatus" style="text-align:center;color:#C9A86A;font-size:12px;margin-top:10px"></div>
 </div>
 </div>
-<div id="pageMessages" style="display:none">
-<div class="h2">Chats 💬</div><div class="sub">WhatsApp Style • World Classy • Voice • Call</div>
-<div id="callBar" class="callBar">
-<div style="font-size:36px">📞</div><b id="callName">Calling...</b><p id="callTimer" style="color:#C9A86A;font-size:13px;margin:6px 0">00:00</p>
-<p style="color:#999;font-size:11px">Audio Call • TANDI Secure</p>
-<div style="display:flex;justify-content:center;gap:12px;margin-top:12px">
-<button class="iconBtn" style="background:#333;color:#fff" onclick="toggleMute()" id="muteBtn">🎤</button>
-<button class="iconBtn" style="background:#E53935;color:#fff" onclick="endCall()">📞</button>
-</div>
-</div>
-<div id="chatListView">
-<div id="chatList"></div>
-<div class="card" style="text-align:center;padding:18px"><b>Start a new chat</b><p style="color:#999;font-size:12px;margin:8px 0">Go to Discover, tap 💬 Chat on someone you like!</p><button class="btn" onclick="showPage('discover')">Discover People →</button></div>
-</div>
-<div id="chatOpenView" style="display:none">
-<div class="chatHead"><button onclick="backToList()" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer">←</button><div class="avatar" id="openAvatar" style="width:44px;height:44px;font-size:18px">👤</div><div style="flex:1"><b id="chatWith">Chat</b><div style="font-size:11px;color:#25D366">● Online • TANDI Secure</div></div><button onclick="startCall()" style="background:#C9A86A;border:0;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer">📞</button></div>
-<div id="chatBox" class="chatBox"><p style="color:#999;text-align:center;padding:30px">Say Hi with class! ✨</p></div>
-<div style="display:flex;gap:8px;align-items:center"><button onclick="toggleVoice()" id="voiceBtn" style="background:#1A1A1A;border:1px solid #333;color:#fff;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer">🎤</button><input id="msgText" placeholder="Type a classy message..." style="margin:0;flex:1"><button onclick="sendChat()" style="background:linear-gradient(135deg,#E8C97A,#B9974F);border:0;width:52px;height:52px;border-radius:50%;font-size:18px;cursor:pointer">➤</button></div>
-<div style="display:flex;gap:8px;margin-top:10px"><button onclick="sendVoiceNote()" style="flex:1;background:#1A1A1A;border:1px solid #C9A86A44;color:#C9A86A;padding:12px;border-radius:100px;cursor:pointer">Send Voice Note 🎤</button></div>
-<div id="voiceStatus" style="text-align:center;color:#C9A86A;font-size:12px;margin-top:8px"></div>
-</div>
-</div>
-</div>
-</div>
-<div class="nav" id="bottomNav" style="display:none">
-<button id="navDiscover" class="active" onclick="showPage('discover')"><span>✨</span>Discover</button>
-<button id="navProfile" onclick="showPage('profile')"><span>👤</span>Profile</button>
-<button id="navMessages" onclick="showPage('messages')"><span>💬</span>Chats</button>
-</div>
+
 <script>
 const SUPABASE_URL="https://clbjynrmnweokavltyvo.supabase.co";
 const SUPABASE_KEY="sb_publishable_PCjjrxAw0z2P-sihiKH04A_QHgdnP4H";
