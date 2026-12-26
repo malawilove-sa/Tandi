@@ -5,58 +5,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{font-family:'Poppins',sans-serif;box-sizing:border-box;margin:0;padding:0}
-body{background:#080808;color:#fff;display:flex;justify-content:center;transition:.3s}
-body.light{background:#FAF8F4;color:#1A1A1A}
-body.light .app{background:#FAF8F4}
-body.light .top{color:#A68B4A}
-body.light .logo{color:#1A1A1A}
-body.light .tag{color:#8A8A8A}
-body.light .card{background:#FFFFFF;border-color:#EDE6D6;box-shadow:0 10px 30px rgba(0,0,0,.06)}
-body.light .tabs{background:#F0EBE0}
-body.light .tabs button{color:#8A8A8A}
-body.light label{color:#8A8A8A}
-body.light input,body.light select,body.light textarea{background:#FFFFFF;color:#1A1A1A;border-color:#EDE6D6}
-body.light .h2{color:#1A1A1A}
-body.light .sub{color:#8A8A8A}
-body.light .prof{background:#FFFFFF;border-color:#EDE6D6;box-shadow:0 8px 24px rgba(0,0,0,.05)}
-body.light .badge{background:#FAF8F4;border-color:#EDE6D6;color:#A68B4A}
-body.light .nav{background:#FFFFFF;border-color:#EDE6D6}
-body.light .nav button{color:#999}
-body.light .chatListItem{background:#FFFFFF;border-color:#EDE6D6}
-body.light .chatHead{background:#FFFFFF;border-color:#EDE6D6;color:#1A1A1A}
-body.light .prof b{color:#1A1A1A}
-body.light .chatBox{background:#FFFFFF;border-color:#EDE6D6}
-body.light .theirs{background:#F0EBE0;color:#1A1A1A}
-body.light .prof p{color:#555}
-.app{width:100%;max-width:430px;min-height:100vh;padding:24px 20px 100px;background:radial-gradient(600px 300px at 50% -10%,#2A2110 0%,transparent 60%),#080808}
-.top{font-size:10px;letter-spacing:4px;text-align:center;color:#C9A86A;margin-top:14px}
-.logo{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;text-align:center;letter-spacing:6px}
-.logo span{color:#C9A86A}.tag{text-align:center;color:#9A9A9A;font-size:12px;margin-bottom:24px}
-.card{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,106,.25);border-radius:24px;padding:22px}
-.tabs{display:flex;background:#1A1A1A;border-radius:100px;padding:4px;margin-bottom:18px}
-.tabs button{flex:1;padding:11px;border:0;border-radius:100px;background:transparent;color:#888;cursor:pointer}
-.tabs button.active{background:linear-gradient(135deg,#E8C97A,#C9A86A);color:#000;font-weight:600}
-label{font-size:11px;letter-spacing:1px;color:#AAA;display:block;margin-bottom:6px}
-input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px solid #2E2E2E;background:#141414;color:#fff;margin-bottom:12px;outline:none;font-size:15px}
-.btn{width:100%;padding:15px;border:0;border-radius:100px;background:linear-gradient(135deg,#E8C97A,#B9974F);color:#000;font-weight:600;font-size:15px;cursor:pointer}
-.small{text-align:center;color:#777;font-size:11px;margin-top:14px;line-height:1.6}
-#status{text-align:center;color:#C9A86A;font-size:12px;margin-top:12px;min-height:18px}
-.h2{font-family:'Playfair Display',serif;font-size:28px;margin:8px 0 4px}.sub{color:#999;font-size:13px;margin-bottom:16px}
-.prof{background:#141414;border:1px solid #2A2A2A;border-radius:22px;padding:16px;margin-bottom:14px}
-.profTop{display:flex;gap:14px;align-items:center}
-.avatar{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#E8C97A,#8A6D2F);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.badge{display:inline-block;background:#1E1E1E;border:1px solid #C9A86A33;color:#C9A86A;padding:4px 10px;border-radius:100px;font-size:11px;margin:3px 3px 0 0}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#111;border-top:1px solid #222;display:flex;padding:10px 0 18px;z-index:99}
-.nav button{flex:1;background:none;border:0;color:#888;font-size:11px;cursor:pointer}
-.nav button.active{color:#C9A86A}.nav span{font-size:20px;display:block}
-.chatListItem{display:flex;gap:12px;align-items:center;background:#141414;border:1px solid #222;border-radius:18px;padding:12px;margin-bottom:10px;cursor:pointer}
-.chatHead{display:flex;align-items:center;gap:12px;background:#141414;border-radius:18px;padding:10px 12px;margin-bottom:10px}
-.chatBox{background:#0B0B0B;border:1px solid #222;border-radius:22px;padding:14px;height:340px;overflow-y:auto;margin-bottom:12px}
-.bubble{max-width:80%;padding:10px 14px;border-radius:18px;margin-bottom:10px;font-size:14px;line-height:1.5;word-break:break-word}
-.mine{background:linear-gradient(135deg,#E8C97A,#B9974F);color:#000;margin-left:auto;border-bottom-right-radius:4px}
-.theirs{background:#222;color:#fff;border-bottom-left-radius:4px}
 </style></head>
 <body>
 <div class="app">
