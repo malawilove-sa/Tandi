@@ -58,7 +58,159 @@ input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px soli
 .mine{background:linear-gradient(135deg,#E8C97A,#B9974F);color:#000;margin-left:auto;border-bottom-right-radius:4px}
 .theirs{background:#222;color:#fff;border-bottom-left-radius:4px}
 </style></head>
+<body>
+<div class="app">
 
+  <!-- ===== AUTH ===== -->
+  <div id="authScreen">
+    <header class="auth-top">
+      <span class="est">EST. 2026 • MALAWI • SOUTH AFRICA • WORLDWIDE</span>
+      <button id="themeBtnAuth" class="theme-btn" aria-label="Toggle theme">☀️</button>
+    </header>
+
+    <div class="brand">
+      <h1 class="logo">TANDI<span>.</span></h1>
+      <p class="tag">Where Elegance Meets Love</p>
+    </div>
+
+    <section class="card">
+      <div class="tabs" role="tablist">
+        <button id="tabCreate" class="active" role="tab">Create Account</button>
+        <button id="tabLogin" role="tab">Login</button>
+      </div>
+
+      <div id="signupFields">
+        <div class="field">
+          <label for="fullName">FULL NAME *</label>
+          <input id="fullName" placeholder="e.g. Chikondi Banda" autocomplete="name">
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="age">AGE *</label>
+            <input id="age" type="number" placeholder="28" min="18" max="80">
+          </div>
+          <div class="field">
+            <label for="gender">I AM</label>
+            <select id="gender"><option>Female</option><option>Male</option></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="lookingFor">LOOKING FOR</label>
+          <select id="lookingFor"><option>Serious Relationship</option><option>Marriage</option><option>Friendship First</option><option>Long Distance</option></select>
+        </div>
+
+        <div class="field">
+          <label for="country">COUNTRY *</label>
+          <select id="country"><option value="Malawi">🇲🇼 Malawi</option><option value="South Africa">🇿🇦 South Africa</option><option value="Zambia">🇿🇲 Zambia</option><option value="Zimbabwe">🇿🇼 Zimbabwe</option><option value="Kenya">🇰🇪 Kenya</option><option value="Nigeria">🇳🇬 Nigeria</option><option value="UK">🇬🇧 United Kingdom</option><option value="USA">🇺🇸 USA</option></select>
+        </div>
+
+        <div class="field">
+          <label for="city">CITY *</label>
+          <select id="city"></select>
+        </div>
+
+        <div class="field">
+          <label for="bio">ABOUT ME</label>
+          <textarea id="bio" rows="2" placeholder="Classy, kind, ambitious... What makes you special?"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="photo">PHOTO LINK</label>
+          <input id="photo" placeholder="https://... your photo link" inputmode="url">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="phoneNumber">PHONE NUMBER *</label>
+        <div class="phone-row">
+          <select id="phoneCode" aria-label="Country code"><option value="+265">+265 Malawi</option><option value="+27">+27 South Africa</option><option value="+260">+260 Zambia</option><option value="+263">+263 Zimbabwe</option><option value="+254">+254 Kenya</option><option value="+234">+234 Nigeria</option><option value="+44">+44 UK</option><option value="+1">+1 USA</option></select>
+          <input id="phoneNumber" placeholder="Phone Number" type="tel" autocomplete="tel">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">PASSWORD *</label>
+        <div class="pass-wrap">
+          <input id="password" type="password" placeholder="••••••••" autocomplete="new-password">
+          <span id="eyeBtn" class="eye">👁️</span>
+        </div>
+      </div>
+
+      <button id="mainAuthBtn" class="btn">Create My Account →</button>
+      <p class="small">By continuing, you agree to our Terms &amp; Privacy Policy.<br>Members must be 18 years or older.</p>
+    </section>
+    <div id="status"></div>
+  </div>
+
+  <!-- ===== MAIN APP ===== -->
+  <div id="mainApp" style="display:none">
+    <header class="main-head">
+      <div>
+        <div class="logo-sm">TANDI<span>.</span></div>
+        <div class="welcome" id="welcomeUser"></div>
+      </div>
+      <div class="head-actions">
+        <button id="themeBtn" class="theme-btn">☀️</button>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+      </div>
+    </header>
+
+    <section id="pageDiscover">
+      <h2 class="h2">Discover Elegance ✨</h2>
+      <p class="sub">Real members • Verified • Malawi • SA • Worldwide</p>
+      <div id="profilesList"><p class="loading">Loading real members...</p></div>
+    </section>
+
+    <section id="pageProfile" style="display:none">
+      <h2 class="h2">My Profile 👤</h2>
+      <p class="sub">Complete to appear in Discover</p>
+      <div class="card">
+        <div class="field"><label for="pName">FULL NAME</label><input id="pName"></div>
+        <div class="row">
+          <div class="field"><label for="pAge">AGE</label><input id="pAge" type="number"></div>
+          <div class="field"><label for="pGender">GENDER</label><select id="pGender"><option>Female</option><option>Male</option></select></div>
+        </div>
+        <div class="field"><label for="pCountry">COUNTRY</label><select id="pCountry"><option value="Malawi">🇲🇼 Malawi</option><option value="South Africa">🇿🇦 South Africa</option><option value="Zambia">🇿🇲 Zambia</option><option value="Zimbabwe">🇿🇼 Zimbabwe</option><option value="Kenya">🇰🇪 Kenya</option><option value="Nigeria">🇳🇬 Nigeria</option><option value="UK">🇬🇧 United Kingdom</option><option value="USA">🇺🇸 USA</option></select></div>
+        <div class="field"><label for="pCity">CITY</label><select id="pCity"></select></div>
+        <div class="field"><label for="pLooking">LOOKING FOR</label><select id="pLooking"><option>Serious Relationship</option><option>Marriage</option><option>Friendship First</option></select></div>
+        <div class="field"><label for="pPhoto">PHOTO LINK</label><input id="pPhoto" placeholder="https://..."></div>
+        <div class="field"><label for="pBio">ABOUT ME</label><textarea id="pBio" rows="3"></textarea></div>
+        <button id="saveProfileBtn" class="btn">Save My Profile →</button>
+        <div id="profileStatus" class="profile-status"></div>
+      </div>
+    </section>
+
+    <section id="pageMessages" style="display:none">
+      <h2 class="h2">Chats 💬</h2>
+      <p class="sub">WhatsApp Style • Classy</p>
+      <div id="chatListView">
+        <div id="chatList"></div>
+        <div class="card center">
+          <b>Start a new chat</b>
+          <p class="sub">Go to Discover, tap 💬 Chat!</p>
+          <button class="btn" id="goDiscoverBtn">Discover People →</button>
+        </div>
+      </div>
+      <div id="chatOpenView" style="display:none">
+        <div class="chatHead">
+          <button id="backBtn" class="back-btn">←</button>
+          <div class="avatar sm" id="openAvatar">👤</div>
+          <div class="chat-meta"><b id="chatWith">Chat</b><div class="online">● Online • TANDI Secure</div></div>
+        </div>
+        <div id="chatBox" class="chatBox"><p class="loading">Say Hi with class! ✨</p></div>
+        <div class="send-row"><input id="msgText" placeholder="Type a classy message..."><button id="sendBtn" class="send-btn">➤</button></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="nav" id="bottomNav" style="display:none">
+    <button id="navDiscover" class="active"><span>✨</span>Discover</button>
+    <button id="navProfile"><span>👤</span>Profile</button>
+    <button id="navMessages"><span>💬</span>Chats</button>
+  </nav>
+</div>
 <script>
 var SUPABASE_URL="https://bcewrfdvzyrcphpoheua.supabase.co";
 var SUPABASE_KEY="sb_publishable_AIljyrBwqZ4p4pkEE8BYqg_GU60llwK";
