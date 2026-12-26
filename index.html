@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TANDI — Where Elegance Meets Love</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -35,6 +35,9 @@ input:focus,select:focus,textarea:focus{border-color:#C9A86A}
 .field{margin-bottom:2px}.row{display:flex;gap:10px}.row .field{flex:1;min-width:0}
 .phone-row{display:flex;gap:10px}.phone-row #phoneCode{flex:0 0 132px}.phone-row #phoneNumber{flex:1;min-width:0}
 .pass-wrap{position:relative}.pass-wrap input{padding-right:44px}.eye{position:absolute;right:14px;top:14px;cursor:pointer;font-size:18px}
+.photo-circle{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#E8C97A,#8A6D2F);display:flex;align-items:center;justify-content:center;font-size:36px;margin:8px auto;cursor:pointer;overflow:hidden;border:3px solid #C9A86A;box-shadow:0 8px 24px rgba(201,168,106,.35)}
+.photo-circle img{width:100%;height:100%;object-fit:cover}
+.photo-hint{color:#C9A86A;font-size:12px;font-weight:600;text-align:center}
 .btn{width:100%;padding:15px;border:0;border-radius:100px;background:linear-gradient(135deg,#E8C97A,#B9974F);color:#000;font-weight:600;font-size:15px;cursor:pointer}
 .small{text-align:center;color:#777;font-size:11px;margin-top:14px;line-height:1.6}
 #status{text-align:center;color:#C9A86A;font-size:12px;margin-top:12px;min-height:18px}
@@ -66,7 +69,7 @@ input:focus,select:focus,textarea:focus{border-color:#C9A86A}
 <div class="field"><label>COUNTRY *</label><select id="country"><option value="Malawi">🇲🇼 Malawi</option><option value="South Africa">🇿🇦 South Africa</option><option value="Zambia">🇿🇲 Zambia</option><option value="Zimbabwe">🇿🇼 Zimbabwe</option><option value="Kenya">🇰🇪 Kenya</option><option value="Nigeria">🇳🇬 Nigeria</option><option value="UK">🇬🇧 United Kingdom</option><option value="USA">🇺🇸 USA</option></select></div>
 <div class="field"><label>CITY *</label><select id="city"></select></div>
 <div class="field"><label>ABOUT ME</label><textarea id="bio" rows="2" placeholder="Classy, kind, ambitious..."></textarea></div>
-<div class="field"><label>PHOTO LINK</label><input id="photo" placeholder="https://... your photo link"></div>
+<div class="field" style="text-align:center"><label>YOUR PHOTO * - MUST</label><div id="photoCircle" class="photo-circle">📸</div><p class="photo-hint">Tap to Add Your Photo ✨</p><input id="photoFile" type="file" accept="image/*" style="display:none"><input id="photo" type="hidden"></div>
 </div>
 <div class="field"><label>PHONE NUMBER *</label><div class="phone-row"><select id="phoneCode"><option value="+265">+265 Malawi</option><option value="+27">+27 South Africa</option><option value="+260">+260 Zambia</option><option value="+263">+263 Zimbabwe</option><option value="+254">+254 Kenya</option><option value="+234">+234 Nigeria</option><option value="+44">+44 UK</option><option value="+1">+1 USA</option></select><input id="phoneNumber" placeholder="Phone Number" type="tel"></div></div>
 <div class="field"><label>PASSWORD *</label><div class="pass-wrap"><input id="password" type="password" placeholder="••••••••"><span id="eyeBtn" class="eye">👁️</span></div></div>
@@ -89,6 +92,13 @@ var supabaseClient=null;
 try{if(window.supabase){supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}}catch(e){}
 var currentUser=null,currentChatName='TANDI',currentChatId=null,currentChatPhoto='';
 function $(id){return document.getElementById(id)}
+function handlePhotoFile(){
+  var f=$('photoFile')&&$('photoFile').files&&$('photoFile').files[0];
+  if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(e){$('photo').value=e.target.result;if($('photoCircle')) $('photoCircle').innerHTML='<img src="'+e.target.result+'">';};
+  reader.readAsDataURL(f);
+}
 var COUNTRY_DATA={
  "Malawi":{flag:"🇲🇼",code:"+265",cities:["Blantyre, Malawi","Lilongwe, Malawi","Mzuzu, Malawi","Zomba, Malawi"]},
  "South Africa":{flag:"🇿🇦",code:"+27",cities:["Durban, South Africa","Johannesburg, South Africa","Cape Town, South Africa","Pretoria, South Africa","Port Elizabeth, South Africa"]},
@@ -133,6 +143,7 @@ async function signUp(){
     if(!$('phoneNumber').value.trim()) return alert('Please enter Phone Number');
     if(!age||age<18) return alert('You must be 18+ - Enter your real Age!');
     if(!pass||pass.length<6) return alert('Password must be 6+ characters!');
+    if(!$('photo').value) return alert('Please add your PHOTO! Photo is MUST in TANDI ❤️');
     $('status').innerText='Creating your TANDI account...';
     var r=await supabaseClient.auth.signUp({email:getEmail(),password:pass});
     if(r.error){$('status').innerText='';return alert(r.error.message)}
@@ -167,6 +178,8 @@ async function sendChat(){try{if(!currentUser){var s=await supabaseClient.auth.g
 if($('themeBtnAuth')) $('themeBtnAuth').addEventListener('click',toggleTheme);
 if($('themeBtn')) $('themeBtn').addEventListener('click',toggleTheme);
 if($('eyeBtn')) $('eyeBtn').addEventListener('click',togglePass);
+if($('photoFile')) $('photoFile').addEventListener('change',handlePhotoFile);
+if($('photoCircle')) $('photoCircle').addEventListener('click',function(){ $('photoFile').click(); });
 if($('tabCreate')) $('tabCreate').addEventListener('click',function(){showTab('create')});
 if($('tabLogin')) $('tabLogin').addEventListener('click',function(){showTab('login')});
 if($('mainAuthBtn')) $('mainAuthBtn').addEventListener('click',function(){if($('mainAuthBtn').innerText.indexOf('Login')!==-1) signIn(); else signUp();});
@@ -187,3 +200,4 @@ syncFromCountry('pCountry','pCity',null);
 showTab('create');
 if(localStorage.getItem('tandiTheme')==='light'){document.body.classList.add('light');if($('themeBtnAuth')) $('themeBtnAuth').innerText='🌙';}
 </script>
+</body></html>           
