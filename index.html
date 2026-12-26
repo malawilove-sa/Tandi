@@ -85,3 +85,167 @@ input:focus,select:focus,textarea:focus{border-color:#C9A86A}
 </div>
 <nav class="nav" id="bottomNav" style="display:none"><button id="navDiscover" class="active"><span>✨</span>Discover</button><button id="navProfile"><span>👤</span>Profile</button><button id="navMessages"><span>💬</span>Chats</button></nav>
 </div>
+<script>
+var SUPABASE_URL="https://bcewrfdvzyrcphpoheua.supabase.co";
+var SUPABASE_KEY="sb_publishable_AIljyrBwqZ4p4pkEE8BYqg_GU60llwK";
+var currentUser=null,currentChatName='TANDI',currentChatId=null,currentChatPhoto='',currentToken='';
+function $(id){return document.getElementById(id)}
+async function supa(path,method,body,token){
+  var h={"apikey":SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
+  if(token) h["Authorization"]="Bearer "+token;
+  var r=await fetch(SUPABASE_URL+path,{method:method||"GET",headers:h,body:body?JSON.stringify(body):null});
+  var txt=await r.text(); var j=null; try{j=JSON.parse(txt)}catch(e){}
+  if(!r.ok) throw new Error((j&&j.msg)||(j&&j.message)||(j&&j.error_description)||("Failed: "+r.status+" "+txt.slice(0,120)));
+  return j;
+}
+function handlePhotoFile(){
+  var f=$('photoFile')&&$('photoFile').files&&$('photoFile').files[0];
+  if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var img=new Image();
+    img.onload=function(){
+      var canvas=document.createElement('canvas');
+      var max=400; var w=img.width, h=img.height;
+      if(w>h){ if(w>max){ h=h*max/w; w=max; } } else { if(h>max){ w=w*max/h; h=max; } }
+      canvas.width=w; canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      var small=canvas.toDataURL('image/jpeg',0.7);
+      $('photo').value=small;
+      if($('photoCircle')) $('photoCircle').innerHTML='<img src="'+small+'">';
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(f);
+}
+var COUNTRY_DATA={
+ "Malawi":{flag:"🇲🇼",code:"+265",cities:["Blantyre, Malawi","Lilongwe, Malawi","Mzuzu, Malawi","Zomba, Malawi"]},
+ "South Africa":{flag:"🇿🇦",code:"+27",cities:["Durban, South Africa","Johannesburg, South Africa","Cape Town, South Africa","Pretoria, South Africa","Port Elizabeth, South Africa"]},
+ "Zambia":{flag:"🇿🇲",code:"+260",cities:["Lusaka, Zambia","Kitwe, Zambia","Ndola, Zambia","Livingstone, Zambia"]},
+ "Zimbabwe":{flag:"🇿🇼",code:"+263",cities:["Harare, Zimbabwe","Bulawayo, Zimbabwe","Mutare, Zimbabwe"]},
+ "Kenya":{flag:"🇰🇪",code:"+254",cities:["Nairobi, Kenya","Mombasa, Kenya","Kisumu, Kenya"]},
+ "Nigeria":{flag:"🇳🇬",code:"+234",cities:["Lagos, Nigeria","Abuja, Nigeria","Port Harcourt, Nigeria"]},
+ "UK":{flag:"🇬🇧",code:"+44",cities:["London, UK","Manchester, UK","Birmingham, UK"]},
+ "USA":{flag:"🇺🇸",code:"+1",cities:["New York, USA","Los Angeles, USA","Houston, USA","Chicago, USA"]}
+};
+function updateBanner(country){
+  var d=COUNTRY_DATA[country]||COUNTRY_DATA["Malawi"];
+  var city=$('city')&&$('city').value?$('city').value:d.cities[0];
+  if($('syncBanner')) $('syncBanner').innerText=d.flag+" "+country+" • "+d.code+" • "+city;
+}
+function fillCities(cityId,country){
+  var sel=$(cityId); if(!sel) return;
+  var d=COUNTRY_DATA[country]||COUNTRY_DATA["Malawi"];
+  sel.innerHTML=''; d.cities.forEach(function(c){var o=document.createElement('option');o.text=c;o.value=c;sel.appendChild(o);});
+}
+function syncFromCountry(countryId,cityId,phoneCodeId){
+  var country=$(countryId).value;
+  var d=COUNTRY_DATA[country]||COUNTRY_DATA["Malawi"];
+  if(phoneCodeId&&$(phoneCodeId)) $(phoneCodeId).value=d.code;
+  fillCities(cityId,country);
+  if(countryId==='country') updateBanner(country);
+}
+function syncFromCode(phoneCodeId,countryId,cityId){
+  var code=$(phoneCodeId).value;
+  for(var k in COUNTRY_DATA){if(COUNTRY_DATA[k].code===code){$(countryId).value=k;fillCities(cityId,k);updateBanner(k);break;}}
+}
+function toggleTheme(){var b=document.body;var light=b.classList.toggle('light');if($('themeBtn')) $('themeBtn').innerText=light?'🌙':'☀️';if($('themeBtnAuth')) $('themeBtnAuth').innerText=light?'🌙':'☀️';try{localStorage.setItem('tandiTheme',light?'light':'dark')}catch(e){}}
+function togglePass(){var p=$('password');if(p) p.type=p.type==='password'?'text':'password'}
+function showTab(t){if($('tabCreate')) $('tabCreate').classList.toggle('active',t==='create');if($('tabLogin')) $('tabLogin').classList.toggle('active',t==='login');if($('signupFields')) $('signupFields').style.display=t==='login'?'none':'';var b=$('mainAuthBtn');if(b) b.innerText=t==='login'?'Login to TANDI →':'Create My Account →';}
+function getEmail(){var c=$('phoneCode').value;var n=$('phoneNumber').value.trim().replace(/\s/g,'').replace(/^0/,'');return (c.replace('+','')+n).replace(/\D/g,'')+'@tandi.app'}
+function phoneDisplay(){return $('phoneCode').value+$('phoneNumber').value.trim()}
+async function signUp(){
+  var name=$('fullName').value.trim();var pass=$('password').value;var age=parseInt($('age').value);
+  if(!name) return alert('Please enter Full Name');
+  if(!$('phoneNumber').value.trim()) return alert('Please enter Phone Number');
+  if(!age||age<18) return alert('You must be 18+ - Enter your real Age!');
+  if(!pass||pass.length<6) return alert('Password must be 6+ characters!');
+  if(!$('photo').value) return alert('Please add your PHOTO! Photo is MUST in TANDI ❤️');
+  $('status').innerText='Creating your TANDI account for the WORLD...';
+  try{
+    var r=await supa("/auth/v1/signup","POST",{email:getEmail(),password:pass});
+    var user=r.user; var token=r.access_token;
+    if(user){
+      var prof={id:user.id,user_id:user.id,full_name:name,age:age,gender:$('gender').value,country:$('country').value,city:$('city').value,looking_for:$('lookingFor').value,bio:$('bio').value.trim(),photo_url:$('photo').value.trim(),phone:phoneDisplay()};
+      try{await supa("/rest/v1/profiles","POST",prof,token);}catch(e){console.log("profile save:",e.message)}
+    }
+    $('status').innerText='';alert('Welcome to TANDI '+name+'! ❤️ For the WORLD! Now LOGIN with Phone + Password');showTab('login');
+  }catch(err){$('status').innerText='';alert(err.message)}
+}
+async function signIn(){
+  if(!$('phoneNumber').value.trim()) return alert('Please enter Phone Number');
+  if(!$('password').value) return alert('Please enter Password');
+  $('status').innerText='Logging you in...';
+  try{
+    var r=await supa("/auth/v1/token?grant_type=password","POST",{email:getEmail(),password:$('password').value});
+    currentUser=r.user; currentToken=r.access_token;
+    $('status').innerText='';showMain(phoneDisplay());
+  }catch(err){$('status').innerText='';alert('LOGIN ERROR: '+err.message)}
+}
+function showMain(phone){$('authScreen').style.display='none';$('mainApp').style.display='block';$('bottomNav').style.display='flex';$('welcomeUser').innerText='Logged in as '+phone;if(localStorage.getItem('tandiTheme')==='light'&&$('themeBtn')) $('themeBtn').innerText='🌙';loadProfiles();loadChatList();showPage('discover')}
+function logOut(){location.reload()}
+function showPage(p){$('pageDiscover').style.display=p==='discover'?'block':'none';$('pageProfile').style.display=p==='profile'?'block':'none';$('pageMessages').style.display=p==='messages'?'block':'none';if($('navDiscover')) $('navDiscover').classList.toggle('active',p==='discover');if($('navProfile')) $('navProfile').classList.toggle('active',p==='profile');if($('navMessages')) $('navMessages').classList.toggle('active',p==='messages');window.scrollTo(0,0)}
+async function saveProfile(){
+  if(!currentUser) return alert('Login first');
+  var data={id:currentUser.id,user_id:currentUser.id,full_name:$('pName').value,age:parseInt($('pAge').value)||null,gender:$('pGender').value,country:$('pCountry').value,city:$('pCity').value,photo_url:$('pPhoto').value,bio:$('pBio').value,looking_for:$('pLooking').value};
+  try{await supa("/rest/v1/profiles?on_conflict=id","POST",data,currentToken);}catch(err){return alert(err.message)}
+  $('profileStatus').innerText='✅ Saved! You are LIVE!';alert('✅ Profile Saved!');loadProfiles();showPage('discover');
+}
+async function loadProfiles(){
+  try{
+    var data=await supa("/rest/v1/profiles?select=*&order=created_at.desc", "GET", null, SUPABASE_KEY);
+    if(!data||!data.length){$('profilesList').innerHTML='<div class="card center"><b>Be the FIRST! ✨</b><p class="sub">Go to Profile, complete it!</p><button class="btn" onclick="showPage(\'profile\')">Create My Profile →</button></div>';return}
+    var html='';data.forEach(function(m){var uid=m.user_id||m.id;var safeName=(m.full_name||'Member').replace(/'/g,"");var av=m.photo_url?'<img src="'+m.photo_url+'">':(m.gender==='Female'?'👩🏾':'👨🏾');html+='<div class="prof"><div class="profTop"><div class="avatar">'+av+'</div><div><b>'+(m.full_name||'Member')+'</b><p style="color:#999;font-size:12px">📍 '+(m.city||'')+' • '+(m.age||'')+' • '+(m.gender||'')+'</p></div></div><p style="color:#ccc;font-size:13px;margin-top:10px;line-height:1.6">'+(m.bio||'Elegant member of TANDI.')+'</p><div><span class="badge">'+(m.looking_for||'Serious')+'</span><span class="badge">'+(m.gender||'')+'</span><span class="badge">Age '+(m.age||'')+'</span></div><div style="display:flex;gap:10px;margin-top:12px"><button class="btn" style="padding:11px" onclick="likeUser(\''+uid+'\',\''+safeName+'\')">❤️ Like</button><button class="btn" style="padding:11px;background:#1A1A1A;color:#fff;border:1px solid #333" onclick="chatUser(\''+safeName+'\',\''+uid+'\',\'\')">💬 Chat</button></div></div>'});$('profilesList').innerHTML=html;
+  }catch(err){$('profilesList').innerHTML='<p class="loading">Could not load: '+err.message+'</p>'}
+}
+async function likeUser(id,name){if(!currentUser) return alert('Login first');if(id===currentUser.id) return alert('That is you! 😄');try{await supa("/rest/v1/likes","POST",{from_user:currentUser.id,to_user:id},currentToken);alert('❤️ You liked '+name+'!')}catch(err){alert(err.message)}}
+function chatUser(name,id,photo){currentChatName=name;currentChatId=id;currentChatPhoto=photo||'';openChat()}
+function openChat(){$('chatListView').style.display='none';$('chatOpenView').style.display='block';$('chatWith').innerText=currentChatName;$('openAvatar').innerHTML=currentChatPhoto?'<img src="'+currentChatPhoto+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':'👤';showPage('messages');loadChatMessages()}
+function backToList(){$('chatOpenView').style.display='none';$('chatListView').style.display='block';loadChatList()}
+async function loadChatList(){
+  if(!currentUser) return;
+  try{
+    var data=await supa("/rest/v1/messages?select=*&or=(from_user.eq."+currentUser.id+",to_user.eq."+currentUser.id+")&order=created_at.desc&limit=20","GET",null,currentToken);
+    if(!data||!data.length){$('chatList').innerHTML='<p class="loading">No chats yet</p>';return}
+    var html='';data.forEach(function(m){var other=m.from_user===currentUser.id?m.to_user:m.from_user;html+='<div class="chatListItem" onclick="chatUser(\'Chat\',\''+other+'\',\'\')"><div class="avatar sm">👤</div><div><b>Chat</b><p style="color:#999;font-size:12px">'+(m.text||'').substring(0,40)+'</p></div></div>'});$('chatList').innerHTML=html;
+  }catch(e){}
+}
+async function loadChatMessages(){
+  if(!currentUser||!currentChatId) return;
+  try{
+    var q="/rest/v1/messages?select=*&or=(and(from_user.eq."+currentUser.id+",to_user.eq."+currentChatId+"),and(from_user.eq."+currentChatId+",to_user.eq."+currentUser.id+"))&order=created_at.asc";
+    var data=await supa(q,"GET",null,currentToken);
+    var box=$('chatBox');if(!data||!data.length){box.innerHTML='<p class="loading">Say Hi with class! ✨</p>';return}
+    box.innerHTML=data.map(function(m){return '<div class="bubble '+(m.from_user===currentUser.id?'mine':'theirs')+'">'+(m.text||'')+'</div>'}).join('');box.scrollTop=box.scrollHeight;
+  }catch(e){}
+}
+async function sendChat(){
+  if(!currentUser) return alert('Login first');
+  var txt=$('msgText').value.trim();if(!txt) return;if(!currentChatId) return alert('Tap 💬 Chat on a member first!');
+  try{await supa("/rest/v1/messages","POST",{from_user:currentUser.id,to_user:currentChatId,text:txt},currentToken);$('msgText').value='';loadChatMessages();loadChatList();}catch(err){alert(err.message)}
+}
+if($('themeBtnAuth')) $('themeBtnAuth').addEventListener('click',toggleTheme);
+if($('themeBtn')) $('themeBtn').addEventListener('click',toggleTheme);
+if($('eyeBtn')) $('eyeBtn').addEventListener('click',togglePass);
+if($('photoFile')) $('photoFile').addEventListener('change',handlePhotoFile);
+if($('photoCircle')) $('photoCircle').addEventListener('click',function(){ $('photoFile').click(); });
+if($('tabCreate')) $('tabCreate').addEventListener('click',function(){showTab('create')});
+if($('tabLogin')) $('tabLogin').addEventListener('click',function(){showTab('login')});
+if($('mainAuthBtn')) $('mainAuthBtn').addEventListener('click',function(){if($('mainAuthBtn').innerText.indexOf('Login')!==-1) signIn(); else signUp();});
+if($('logoutBtn')) $('logoutBtn').addEventListener('click',logOut);
+if($('saveProfileBtn')) $('saveProfileBtn').addEventListener('click',saveProfile);
+if($('goDiscoverBtn')) $('goDiscoverBtn').addEventListener('click',function(){showPage('discover')});
+if($('backBtn')) $('backBtn').addEventListener('click',backToList);
+if($('sendBtn')) $('sendBtn').addEventListener('click',sendChat);
+if($('navDiscover')) $('navDiscover').addEventListener('click',function(){showPage('discover')});
+if($('navProfile')) $('navProfile').addEventListener('click',function(){showPage('profile')});
+if($('navMessages')) $('navMessages').addEventListener('click',function(){showPage('messages')});
+if($('country')) $('country').addEventListener('change',function(){syncFromCountry('country','city','phoneCode')});
+if($('phoneCode')) $('phoneCode').addEventListener('change',function(){syncFromCode('phoneCode','country','city')});
+if($('city')) $('city').addEventListener('change',function(){updateBanner($('country').value)});
+if($('pCountry')) $('pCountry').addEventListener('change',function(){syncFromCountry('pCountry','pCity',null)});
+syncFromCountry('country','city','phoneCode');
+syncFromCountry('pCountry','pCity',null);
+showTab('create');
+if(localStorage.getItem('tandiTheme')==='light'){document.body.classList.add('light');if($('themeBtnAuth')) $('themeBtnAuth').innerText='🌙';}
+</script>
