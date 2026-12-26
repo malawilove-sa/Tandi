@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TANDI — Where Elegance Meets Love</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -6,29 +6,6 @@
 <style>
 *{font-family:'Poppins',sans-serif;box-sizing:border-box;margin:0;padding:0}
 body{background:#080808;color:#fff;display:flex;justify-content:center}
-body.light{background:#FAF8F4;color:#1A1A1A}
-body.light .app{background:#FAF8F4}
-body.light .top{color:#A68B4A}
-body.light .logo{color:#1A1A1A}
-body.light .tag{color:#8A8A8A}
-body.light .card{background:#FFFFFF;border-color:#EDE6D6;box-shadow:0 10px 30px rgba(0,0,0,.06)}
-body.light .tabs{background:#F0EBE0}
-body.light .tabs button{color:#8A8A8A}
-body.light label{color:#8A8A8A}
-body.light input,body.light select,body.light textarea{background:#FFFFFF;color:#1A1A1A;border-color:#EDE6D6}
-body.light .h2{color:#1A1A1A}
-body.light .sub{color:#8A8A8A}
-body.light .prof{background:#FFFFFF;border-color:#EDE6D6;box-shadow:0 8px 24px rgba(0,0,0,.05)}
-body.light .badge{background:#FAF8F4;border-color:#EDE6D6;color:#A68B4A}
-body.light .nav{background:#FFFFFF;border-color:#EDE6D6}
-body.light .nav button{color:#999}
-body.light .chatListItem{background:#FFFFFF;border-color:#EDE6D6}
-body.light .chatHead{background:#FFFFFF;border-color:#EDE6D6;color:#1A1A1A}
-body.light .prof b{color:#1A1A1A}
-body.light .chatBox{background:#FFFFFF;border-color:#EDE6D6}
-body.light .theirs{background:#F0EBE0;color:#1A1A1A}
-body.light .callBar{background:#FFFFFF;border-color:#EDE6D6}
-body.light .prof p{color:#555}
 .app{width:100%;max-width:430px;min-height:100vh;padding:24px 20px 100px;background:radial-gradient(600px 300px at 50% -10%,#2A2110 0%,transparent 60%),#080808}
 .top{font-size:10px;letter-spacing:4px;text-align:center;color:#C9A86A;margin-top:14px}
 .logo{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;text-align:center;letter-spacing:6px}
@@ -51,16 +28,12 @@ input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px soli
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#111;border-top:1px solid #222;display:flex;padding:10px 0 18px;z-index:99}
 .nav button{flex:1;background:none;border:0;color:#888;font-size:11px;cursor:pointer}
 .nav button.active{color:#C9A86A}.nav span{font-size:20px;display:block}
-.eye{position:absolute;right:14px;top:14px;cursor:pointer;font-size:18px}
 .chatListItem{display:flex;gap:12px;align-items:center;background:#141414;border:1px solid #222;border-radius:18px;padding:12px;margin-bottom:10px;cursor:pointer}
 .chatHead{display:flex;align-items:center;gap:12px;background:#141414;border-radius:18px;padding:10px 12px;margin-bottom:10px}
-.chatBox{background:#0B0B0B;border:1px solid #222;border-radius:22px;padding:14px;height:340px;overflow-y:auto;margin-bottom:12px;background-image:radial-gradient(rgba(201,168,106,.06) 1px,transparent 1px);background-size:18px 18px}
-.bubble{max-width:80%;padding:10px 14px;border-radius:18px;margin-bottom:10px;font-size:14px;line-height:1.5;word-break:break-word;position:relative}
+.chatBox{background:#0B0B0B;border:1px solid #222;border-radius:22px;padding:14px;height:340px;overflow-y:auto;margin-bottom:12px}
+.bubble{max-width:80%;padding:10px 14px;border-radius:18px;margin-bottom:10px;font-size:14px;line-height:1.5;word-break:break-word}
 .mine{background:linear-gradient(135deg,#E8C97A,#B9974F);color:#000;margin-left:auto;border-bottom-right-radius:4px}
 .theirs{background:#222;color:#fff;border-bottom-left-radius:4px}
-.bubble small{display:block;font-size:10px;opacity:.6;margin-top:4px;text-align:right}
-.callBar{background:linear-gradient(135deg,#1A1A1A,#2A2110);border:1px solid #C9A86A44;border-radius:18px;padding:14px;text-align:center;margin-bottom:12px;display:none}
-.iconBtn{width:48px;height:48px;border-radius:50%;border:0;font-size:20px;cursor:pointer}
 </style></head>
 <body><div class="app">
 <div id="authScreen">
@@ -68,57 +41,36 @@ input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px soli
 <div class="logo">TANDI<span>.</span></div><div class="tag">Where Elegance Meets Love</div>
 <div class="card">
 <div class="tabs"><button id="tabCreate" class="active" onclick="showTab('create')">Create Account</button><button id="tabLogin" onclick="showTab('login')">Login</button></div>
-<div id="signupFields"><label>FULL NAME</label><input id="fullName" placeholder="e.g. Chikondi Banda"></div>
+
+<div id="signupFields">
+<label>FULL NAME *</label><input id="fullName" placeholder="e.g. Chikondi Banda">
+<label>EMAIL *</label><input id="email" type="email" placeholder="you@email.com">
+<label>AGE *</label><input id="age" type="number" placeholder="e.g. 28" min="18" max="80">
+<label>I AM</label><select id="gender"><option>Female</option><option>Male</option></select>
+<label>LOOKING FOR</label><select id="lookingFor"><option>Serious Relationship</option><option>Marriage</option><option>Friendship First</option><option>Long Distance</option></select>
+<label>CITY *</label><select id="city"><option>Blantyre, Malawi</option><option>Lilongwe, Malawi</option><option>Mzuzu, Malawi</option><option>Durban, South Africa</option><option>Johannesburg, South Africa</option><option>Cape Town, South Africa</option><option>Pretoria, South Africa</option><option>Other</option></select>
+<label>ABOUT ME</label><textarea id="bio" rows="2" placeholder="Classy, kind, ambitious... What makes you special?"></textarea>
+<label>PHOTO LINK</label><input id="photo" placeholder="https://... your photo link">
+</div>
+
+<div id="loginFields" style="display:none">
+<label>EMAIL</label><input id="loginEmail" type="email" placeholder="you@email.com">
+</div>
+
 <label>PHONE NUMBER</label>
-<div style="display:flex;gap:10px"><select id="phoneCode" style="flex:0 0 110px"><option value="+265">+265 Malawi</option><option value="+27">+27 South Africa</option><option value="+260">+260 Zambia</option><option value="+263">+263 Zimbabwe</option><option value="+254">+254 Kenya</option><option value="+234">+234 Nigeria</option><option value="+44">+44 UK</option><option value="+1">+1 USA</option></select><input id="phoneNumber" placeholder="Phone Number" type="tel"></div>
-<label>PASSWORD</label>
-<div style="position:relative"><input id="password" type="password" placeholder="••••••••"><span class="eye" onclick="togglePass()">👁️</span></div>
+<div style="display:flex;gap:10px"><select id="phoneCode" style="flex:0 0 110px"><option value="+265">+265 Malawi</option><option value="+27">+27 South Africa</option><option value="+260">+260 Zambia</option><option value="+263">+263 Zimbabwe</option><option value="+254">+254 Kenya</option><option value="+234">+234 Nigeria</option><option value="+44">+44 UK</option><option value="+1">+1 USA</option></select><input id="phoneNumber" placeholder="Phone Number (optional)" type="tel"></div>
+<label>PASSWORD *</label>
+<div style="position:relative"><input id="password" type="password" placeholder="••••••••"><span style="position:absolute;right:14px;top:14px;cursor:pointer;font-size:18px" onclick="togglePass()">👁️</span></div>
 <button id="mainAuthBtn" class="btn" onclick="signUp()">Create My Account →</button>
 <div class="small">By continuing, you agree to our Terms & Privacy Policy.<br>Members must be 18 years or older.</div>
 </div><div id="status"></div>
 </div>
+
 <div id="mainApp" style="display:none">
-<div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700">TANDI<span style="color:#C9A86A">.</span></div><div style="font-size:11px;color:#999" id="welcomeUser"></div></div><div style="display:flex;gap:8px"><button onclick="toggleTheme()" id="themeBtn" style="background:#1A1A1A;border:1px solid #C9A86A;color:#C9A86A;padding:8px 12px;border-radius:100px;font-size:14px">☀️</button><button onclick="logOut()" style="background:#1A1A1A;border:1px solid #333;color:#fff;padding:8px 14px;border-radius:100px;font-size:12px">Logout</button></div></div>
-<div id="pageDiscover">
-<div class="h2">Discover Elegance ✨</div><div class="sub">Real members • Verified • Malawi • SA • Worldwide</div>
-<div id="profilesList"><p style="color:#999;text-align:center;padding:20px">Loading real members...</p></div>
-</div>
-<div id="pageProfile" style="display:none">
-<div class="h2">My Profile 👤</div><div class="sub">Complete to appear in Discover</div>
-<div class="card">
-<label>FULL NAME</label><input id="pName" placeholder="Your name">
-<label>AGE</label><input id="pAge" type="number" placeholder="e.g. 28">
-<label>GENDER</label><select id="pGender"><option>Female</option><option>Male</option></select>
-<label>CITY</label><select id="pCity"><option>Blantyre, Malawi</option><option>Lilongwe, Malawi</option><option>Durban, South Africa</option><option>Johannesburg, South Africa</option><option>Cape Town, South Africa</option><option>Other</option></select>
-<label>PHOTO LINK</label><input id="pPhoto" placeholder="https://... your photo link">
-<label>ABOUT ME</label><textarea id="pBio" rows="3" placeholder="Classy, kind, ambitious..."></textarea>
-<label>LOOKING FOR</label><select id="pLooking"><option>Serious Relationship</option><option>Marriage</option><option>Friendship First</option></select>
-<button class="btn" onclick="saveProfile()">Save My Profile →</button>
-<div id="profileStatus" style="text-align:center;color:#C9A86A;font-size:12px;margin-top:10px"></div>
-</div>
-</div>
-<div id="pageMessages" style="display:none">
-<div class="h2">Chats 💬</div><div class="sub">WhatsApp Style • World Classy • Voice • Call</div>
-<div id="callBar" class="callBar">
-<div style="font-size:36px">📞</div><b id="callName">Calling...</b><p id="callTimer" style="color:#C9A86A;font-size:13px;margin:6px 0">00:00</p>
-<p style="color:#999;font-size:11px">Audio Call • TANDI Secure</p>
-<div style="display:flex;justify-content:center;gap:12px;margin-top:12px">
-<button class="iconBtn" style="background:#333;color:#fff" onclick="toggleMute()" id="muteBtn">🎤</button>
-<button class="iconBtn" style="background:#E53935;color:#fff" onclick="endCall()">📞</button>
-</div>
-</div>
-<div id="chatListView">
-<div id="chatList"></div>
-<div class="card" style="text-align:center;padding:18px"><b>Start a new chat</b><p style="color:#999;font-size:12px;margin:8px 0">Go to Discover, tap 💬 Chat on someone you like!</p><button class="btn" onclick="showPage('discover')">Discover People →</button></div>
-</div>
-<div id="chatOpenView" style="display:none">
-<div class="chatHead"><button onclick="backToList()" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer">←</button><div class="avatar" id="openAvatar" style="width:44px;height:44px;font-size:18px">👤</div><div style="flex:1"><b id="chatWith">Chat</b><div style="font-size:11px;color:#25D366">● Online • TANDI Secure</div></div><button onclick="startCall()" style="background:#C9A86A;border:0;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer">📞</button></div>
-<div id="chatBox" class="chatBox"><p style="color:#999;text-align:center;padding:30px">Say Hi with class! ✨</p></div>
-<div style="display:flex;gap:8px;align-items:center"><button onclick="document.getElementById('photoInput').click()" style="background:#1A1A1A;border:1px solid #333;color:#fff;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer">📷</button><input type="file" id="photoInput" accept="image/*" style="display:none" onchange="sendPhoto(this)"><input id="msgText" oninput="updateSendBtn()" placeholder="Type a classy message..." style="margin:0;flex:1"><button id="sendBtn" onclick="sendOrVoice()" style="background:linear-gradient(135deg,#E8C97A,#B9974F);border:0;width:52px;height:52px;border-radius:50%;font-size:18px;cursor:pointer">🎤</button></div>
-<div id="voiceStatus" style="text-align:center;color:#C9A86A;font-size:12px;margin-top:8px"></div>
-</div>
-</div>
-</div>
+<div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700">TANDI<span style="color:#C9A86A">.</span></div><div style="font-size:11px;color:#999" id="welcomeUser"></div></div><button onclick="logOut()" style="background:#1A1A1A;border:1px solid #333;color:#fff;padding:8px 14px;border-radius:100px;font-size:12px">Logout</button></div>
+<div id="pageDiscover"><div class="h2">Discover Elegance ✨</div><div class="sub">Real members • Verified • Malawi • SA • Worldwide</div><div id="profilesList"><p style="color:#999;text-align:center;padding:20px">Loading real members...</p></div></div>
+<div id="pageProfile" style="display:none"><div class="h2">My Profile 👤</div><div class="sub">Complete to appear in Discover</div><div class="card"><label>FULL NAME</label><input id="pName"><label>AGE</label><input id="pAge" type="number"><label>GENDER</label><select id="pGender"><option>Female</option><option>Male</option></select><label>CITY</label><select id="pCity"><option>Blantyre, Malawi</option><option>Lilongwe, Malawi</option><option>Durban, South Africa</option><option>Johannesburg, South Africa</option><option>Cape Town, South Africa</option><option>Other</option></select><label>LOOKING FOR</label><select id="pLooking"><option>Serious Relationship</option><option>Marriage</option><option>Friendship First</option></select><label>PHOTO LINK</label><input id="pPhoto" placeholder="https://..."><label>ABOUT ME</label><textarea id="pBio" rows="3"></textarea><button class="btn" onclick="saveProfile()">Save My Profile →</button><div id="profileStatus" style="text-align:center;color:#C9A86A;font-size:12px;margin-top:10px"></div></div></div>
+<div id="pageMessages" style="display:none"><div class="h2">Chats 💬</div><div class="sub">WhatsApp Style • Classy</div><div id="chatListView"><div id="chatList"></div><div class="card" style="text-align:center;padding:18px"><b>Start a new chat</b><p style="color:#999;font-size:12px;margin:8px 0">Go to Discover, tap 💬 Chat!</p><button class="btn" onclick="showPage('discover')">Discover People →</button></div></div><div id="chatOpenView" style="display:none"><div class="chatHead"><button onclick="backToList()" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer">←</button><div class="avatar" id="openAvatar" style="width:44px;height:44px;font-size:18px">👤</div><div style="flex:1"><b id="chatWith">Chat</b><div style="font-size:11px;color:#25D366">● Online • TANDI Secure</div></div></div><div id="chatBox" class="chatBox"><p style="color:#999;text-align:center;padding:30px">Say Hi with class! ✨</p></div><div style="display:flex;gap:8px"><input id="msgText" placeholder="Type a classy message..." style="margin:0;flex:1"><button onclick="sendChat()" style="background:linear-gradient(135deg,#E8C97A,#B9974F);border:0;width:52px;height:52px;border-radius:50%;font-size:18px;cursor:pointer">➤</button></div></div></div>
 </div>
 <div class="nav" id="bottomNav" style="display:none">
 <button id="navDiscover" class="active" onclick="showPage('discover')"><span>✨</span>Discover</button>
@@ -126,35 +78,64 @@ input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px soli
 <button id="navMessages" onclick="showPage('messages')"><span>💬</span>Chats</button>
 </div>
 <script>
-const SUPABASE_URL="https://bcewrfdvzyrcphpoheua.supabase.co";
-const SUPABASE_KEY="sb_publishable_AIljyrBwqZ4p4pkEE8BYqg_GU60llwK";
+const SUPABASE_URL="https://bcawfdvcxyrchxponuhn.supabase.co";
+const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJjZXdmZHZjeXhyY2h4cG9oZXVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyNTgxMTMsImV4cCI6MjExMzgzNDExM30.7SB4FQ_8SXkdULDQXB65eZ8pclvbGqVVPlM70Kjogbw";
 const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null,currentChatName='TANDI',currentChatId=null,currentChatPhoto='',mediaRecorder=null,audioChunks=[],voiceBlob=null,callTimerInt=null,callSecs=0,localStream=null,isMuted=false,allProfiles=[];
-function pid(m){return m.user_id||m.id}
-function toggleTheme(){var b=document.body;var light=b.classList.toggle('light');var t=document.getElementById('themeBtn');if(t) t.innerText=light?'🌙':'☀️';try{localStorage.setItem('tandiTheme',light?'light':'dark')}catch(e){}}if(localStorage.getItem('tandiTheme')==='light'){document.body.classList.add('light')}
+let currentUser=null,currentChatName='TANDI',currentChatId=null,currentChatPhoto='';
 function togglePass(){var p=document.getElementById('password');p.type=p.type==='password'?'text':'password'}
-function showTab(t){document.getElementById('tabCreate').classList.toggle('active',t==='create');document.getElementById('tabLogin').classList.toggle('active',t==='login');document.getElementById('signupFields').style.display=t==='login'?'none':'';var b=document.getElementById('mainAuthBtn');b.setAttribute('onclick',t==='login'?'signIn()':'signUp()');b.innerText=t==='login'?'Login to TANDI →':'Create My Account →'}
-function getEmail(){var c=document.getElementById('phoneCode').value;var n=document.getElementById('phoneNumber').value.trim().replace(/\s/g,'').replace(/^0/,'');return (c.replace('+','')+n).replace(/\D/g,'')+'@tandi.app'}
-async function signUp(){try{var n=document.getElementById('fullName').value.trim();var e=getEmail();var p=document.getElementById('password').value;if(!n) return alert('Please enter Full Name');if(!p) return alert('Please enter Password');document.getElementById('status').innerText='Creating your TANDI account...';var r=await supabaseClient.auth.signUp({email:e,password:p});if(r.error) return alert(r.error.message);alert('Welcome to TANDI! Now please Login');showTab('login')}catch(err){alert(err.message)}}
-async function signIn(){try{var e=getEmail();var p=document.getElementById('password').value;if(!p) return alert('Please enter Password');document.getElementById('status').innerText='Logging you in...';var r=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(r.error) return alert('LOGIN ERROR: '+r.error.message);currentUser=r.data.user;showMain(e)}catch(err){alert(err.message)}}
-function showMain(email){document.getElementById('authScreen').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('bottomNav').style.display='flex';document.getElementById('welcomeUser').innerText='Logged in as '+email;if(localStorage.getItem('tandiTheme')==='light'){var t=document.getElementById('themeBtn');if(t) t.innerText='🌙'}loadProfiles();loadChatList();showPage('discover')}
+function showTab(t){document.getElementById('tabCreate').classList.toggle('active',t==='create');document.getElementById('tabLogin').classList.toggle('active',t==='login');document.getElementById('signupFields').style.display=t==='login'?'none':'';document.getElementById('loginFields').style.display=t==='login'?'block':'none';var b=document.getElementById('mainAuthBtn');b.setAttribute('onclick',t==='login'?'signIn()':'signUp()');b.innerText=t==='login'?'Login to TANDI →':'Create My Account →'}
+function getEmail(){var e=document.getElementById('email').value.trim();if(e) return e;var c=document.getElementById('phoneCode').value;var n=document.getElementById('phoneNumber').value.trim().replace(/\s/g,'').replace(/^0/,'');return (c.replace('+','')+n).replace(/\D/g,'')+'@tandi.app'}
+async function signUp(){
+ try{
+  var name=document.getElementById('fullName').value.trim();
+  var email=getEmail();
+  var pass=document.getElementById('password').value;
+  var age=parseInt(document.getElementById('age').value);
+  var gender=document.getElementById('gender').value;
+  var looking=document.getElementById('lookingFor').value;
+  var city=document.getElementById('city').value;
+  var bio=document.getElementById('bio').value.trim();
+  var photo=document.getElementById('photo').value.trim();
+  var phone=document.getElementById('phoneCode').value+document.getElementById('phoneNumber').value.trim();
+  if(!name) return alert('Please enter Full Name');
+  if(!email||!email.includes('@')) return alert('Please enter a real Email');
+  if(!age||age<18) return alert('You must be 18+ - Enter your real Age!');
+  if(!pass||pass.length<6) return alert('Password must be 6+ characters!');
+  document.getElementById('status').innerText='Creating your TANDI account...';
+  var r=await supabaseClient.auth.signUp({email:email,password:pass,options:{data:{full_name:name,gender:gender,age:age,city:city}}});
+  if(r.error) return alert(r.error.message);
+  var user=r.data.user;
+  if(user){
+    var prof={id:user.id,user_id:user.id,full_name:name,age:age,gender:gender,city:city,looking_for:looking,bio:bio,photo_url:photo,phone:phone};
+    var up=await supabaseClient.from('profiles').upsert(prof,{onConflict:'id'});
+    if(up.error){ await supabaseClient.from('profiles').insert({user_id:user.id,full_name:name,age:age,gender:gender,city:city,looking_for:looking,bio:bio,photo_url:photo,phone:phone}); }
+  }
+  alert('Welcome to TANDI '+name+'! ❤️ Now please LOGIN');
+  showTab('login'); document.getElementById('loginEmail').value=email;
+ }catch(err){alert(err.message)}
+}
+async function signIn(){
+ try{
+  var email=document.getElementById('loginEmail').value.trim()||getEmail();
+  var pass=document.getElementById('password').value;
+  if(!pass) return alert('Please enter Password');
+  document.getElementById('status').innerText='Logging you in...';
+  var r=await supabaseClient.auth.signInWithPassword({email:email,password:pass});
+  if(r.error) return alert('LOGIN ERROR: '+r.error.message);
+  currentUser=r.data.user; showMain(email);
+ }catch(err){alert(err.message)}
+}
+function showMain(email){document.getElementById('authScreen').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('bottomNav').style.display='flex';document.getElementById('welcomeUser').innerText='Logged in as '+email;loadProfiles();loadChatList();showPage('discover')}
 async function logOut(){await supabaseClient.auth.signOut();location.reload()}
 function showPage(p){document.getElementById('pageDiscover').style.display=p==='discover'?'block':'none';document.getElementById('pageProfile').style.display=p==='profile'?'block':'none';document.getElementById('pageMessages').style.display=p==='messages'?'block':'none';document.getElementById('navDiscover').classList.toggle('active',p==='discover');document.getElementById('navProfile').classList.toggle('active',p==='profile');document.getElementById('navMessages').classList.toggle('active',p==='messages');window.scrollTo(0,0)}
-async function saveProfile(){try{if(!currentUser){var s=await supabaseClient.auth.getSession();currentUser=s.data.session?.user}var data={id:currentUser.id,user_id:currentUser.id,full_name:document.getElementById('pName').value,age:parseInt(document.getElementById('pAge').value)||null,gender:document.getElementById('pGender').value,city:document.getElementById('pCity').value,photo_url:document.getElementById('pPhoto').value,bio:document.getElementById('pBio').value,looking_for:document.getElementById('pLooking').value};var r=await supabaseClient.from('profiles').upsert(data,{onConflict:'id'});if(r.error){var r2=await supabaseClient.from('profiles').upsert({user_id:currentUser.id,full_name:data.full_name,age:data.age,gender:data.gender,city:data.city,photo_url:data.photo_url,bio:data.bio,looking_for:data.looking_for},{onConflict:'user_id'});if(r2.error) return alert(r2.error.message)}document.getElementById('profileStatus').innerText='✅ Saved! You are LIVE!';alert('✅ Profile Saved! You are LIVE!');loadProfiles();showPage('discover')}catch(err){alert(err.message)}}
-async function loadProfiles(){try{var r=await supabaseClient.from('profiles').select('*').order('created_at',{ascending:false});if(r.error||!r.data.length){document.getElementById('profilesList').innerHTML='<div class="card" style="text-align:center"><b>Be the FIRST! ✨</b><p style="color:#999;font-size:13px;margin-top:8px">Go to Profile, complete it!</p><button class="btn" style="margin-top:12px" onclick="showPage(\'profile\')">Create My Profile →</button></div>';return}allProfiles=r.data;var html='';r.data.forEach(function(m){var uid=pid(m);var av=m.photo_url?'<img src="'+m.photo_url+'">':(m.gender==='Female'?'👩🏾':'👨🏾');html+='<div class="prof"><div class="profTop"><div class="avatar">'+av+'</div><div><b>'+(m.full_name||'Member')+' '+(m.verified?'✅':'')+'</b><p style="color:#999;font-size:12px">📍 '+(m.city||'')+' • '+(m.age||'')+'</p></div></div><p style="color:#ccc;font-size:13px;margin-top:10px;line-height:1.6">'+(m.bio||'Elegant member of TANDI.')+'</p><div><span class="badge">'+(m.looking_for||'Serious')+'</span><span class="badge">'+(m.gender||'')+'</span></div><div style="display:flex;gap:10px;margin-top:12px"><button class="btn" style="padding:11px" onclick="likeUser(\''+uid+'\',\''+(m.full_name||'Member')+'\')">❤️ Like</button><button class="btn" style="padding:11px;background:#1A1A1A;color:#fff;border:1px solid #333" onclick="chatUser(\''+(m.full_name||'Member')+'\',\''+uid+'\',\''+(m.photo_url||'')+'\')">💬 Chat</button></div></div>'});document.getElementById('profilesList').innerHTML=html}catch(err){document.getElementById('profilesList').innerHTML='<p style="color:#999;text-align:center">Could not load. Pull to refresh.</p>'}}
-async function likeUser(id,name){if(!currentUser) return alert('Login first');if(!id||id==='undefined') return alert('This member has no ID yet - Ask them to re-save Profile!');if(id===currentUser.id) return alert('That is you! 😄');var r=await supabaseClient.from('likes').insert({from_user:currentUser.id,to_user:id});if(r.error) return alert(r.error.message);alert('❤️ You liked '+name+'!')}
-function chatUser(name,id,photo){if(!id||id==='undefined'){alert('This member has no ID yet - Ask them to re-save Profile, then try again!');return}currentChatName=name;currentChatId=id;currentChatPhoto=photo||'';openChat()}
+async function saveProfile(){try{if(!currentUser){var s=await supabaseClient.auth.getSession();currentUser=s.data.session?.user}var data={id:currentUser.id,user_id:currentUser.id,full_name:document.getElementById('pName').value,age:parseInt(document.getElementById('pAge').value)||null,gender:document.getElementById('pGender').value,city:document.getElementById('pCity').value,photo_url:document.getElementById('pPhoto').value,bio:document.getElementById('pBio').value,looking_for:document.getElementById('pLooking').value};var r=await supabaseClient.from('profiles').upsert(data,{onConflict:'id'});if(r.error) return alert(r.error.message);document.getElementById('profileStatus').innerText='✅ Saved! You are LIVE!';alert('✅ Profile Saved! You are LIVE!');loadProfiles();showPage('discover')}catch(err){alert(err.message)}}
+async function loadProfiles(){try{var r=await supabaseClient.from('profiles').select('*').order('created_at',{ascending:false});if(r.error||!r.data.length){document.getElementById('profilesList').innerHTML='<div class="card" style="text-align:center"><b>Be the FIRST! ✨</b><p style="color:#999;font-size:13px;margin-top:8px">Go to Profile, complete it!</p><button class="btn" style="margin-top:12px" onclick="showPage(\'profile\')">Create My Profile →</button></div>';return}var html='';r.data.forEach(function(m){var uid=m.user_id||m.id;var av=m.photo_url?'<img src="'+m.photo_url+'">':(m.gender==='Female'?'👩🏾':'👨🏾');html+='<div class="prof"><div class="profTop"><div class="avatar">'+av+'</div><div><b>'+(m.full_name||'Member')+'</b><p style="color:#999;font-size:12px">📍 '+(m.city||'')+' • '+(m.age||'')+' • '+(m.gender||'')+'</p></div></div><p style="color:#ccc;font-size:13px;margin-top:10px;line-height:1.6">'+(m.bio||'Elegant member of TANDI.')+'</p><div><span class="badge">'+(m.looking_for||'Serious')+'</span><span class="badge">'+(m.gender||'')+'</span><span class="badge">Age '+(m.age||'')+'</span></div><div style="display:flex;gap:10px;margin-top:12px"><button class="btn" style="padding:11px" onclick="likeUser(\''+uid+'\',\''+(m.full_name||'Member')+'\')">❤️ Like</button><button class="btn" style="padding:11px;background:#1A1A1A;color:#fff;border:1px solid #333" onclick="chatUser(\''+(m.full_name||'Member')+'\',\''+uid+'\',\''+(m.photo_url||'')+'\')">💬 Chat</button></div></div>'});document.getElementById('profilesList').innerHTML=html}catch(err){document.getElementById('profilesList').innerHTML='<p style="color:#999;text-align:center">Could not load. Pull to refresh.</p>'}}
+async function likeUser(id,name){if(!currentUser) return alert('Login first');if(id===currentUser.id) return alert('That is you! 😄');var r=await supabaseClient.from('likes').insert({from_user:currentUser.id,to_user:id});if(r.error) return alert(r.error.message);alert('❤️ You liked '+name+'!')}
+function chatUser(name,id,photo){currentChatName=name;currentChatId=id;currentChatPhoto=photo||'';openChat()}
 function openChat(){document.getElementById('chatListView').style.display='none';document.getElementById('chatOpenView').style.display='block';document.getElementById('chatWith').innerText=currentChatName;document.getElementById('openAvatar').innerHTML=currentChatPhoto?'<img src="'+currentChatPhoto+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':'👤';showPage('messages');loadChatMessages()}
 function backToList(){document.getElementById('chatOpenView').style.display='none';document.getElementById('chatListView').style.display='block';loadChatList()}
-function updateSendBtn(){var t=document.getElementById('msgText').value.trim();var b=document.getElementById('sendBtn');if(b) b.innerText=t?'➤':'🎤'}
-function sendOrVoice(){var t=document.getElementById('msgText').value.trim();if(t){sendChat()}else{toggleVoice()}}
-async function sendChat(){try{if(!currentUser){var s=await supabaseClient.auth.getSession();currentUser=s.data.session?.user}var txt=document.getElementById('msgText').value.trim();if(!txt) return;if(!currentChatId) return alert('Tap 💬 Chat on a member first!');var r=await supabaseClient.from('messages').insert({from_user:currentUser.id,to_user:currentChatId,text:txt});if(r.error) return alert(r.error.message);document.getElementById('msgText').value='';updateSendBtn();loadChatMessages()}catch(err){alert(err.message)}}
-async function loadChatMessages(){try{if(!currentChatId) return;var r=await supabaseClient.from('messages').select('*').order('created_at',{ascending:true});if(r.error) return;var list=(r.data||[]).filter(function(m){return (m.from_user===currentUser.id&&m.to_user===currentChatId)||(m.from_user===currentChatId&&m.to_user===currentUser.id)});var html='';list.forEach(function(m){var mine=m.from_user===currentUser.id;var t=m.text||'';if(t.indexOf('📷 PHOTO:')===0){html+='<div class="bubble '+(mine?'mine':'theirs')+'"><img src="'+t.replace('📷 PHOTO: ','')+'" style="width:100%;border-radius:12px"></div>'}else if(t.indexOf('🎤 VOICE:')===0){html+='<div class="bubble '+(mine?'mine':'theirs')+'"><audio controls src="'+t.replace('🎤 VOICE: ','')+'" style="width:100%"></audio></div>'}else{html+='<div class="bubble '+(mine?'mine':'theirs')+'">'+t+'</div>'}});document.getElementById('chatBox').innerHTML=html||'<p style="color:#999;text-align:center;padding:30px">Say Hi with class! ✨</p>';var cb=document.getElementById('chatBox');cb.scrollTop=cb.scrollHeight}catch(err){}}
-async function loadChatList(){try{if(!currentUser) return;var r=await supabaseClient.from('messages').select('*').order('created_at',{ascending:false});if(r.error) return;var seen={};var html='';(r.data||[]).forEach(function(m){if(m.from_user!==currentUser.id&&m.to_user!==currentUser.id) return;var other=m.from_user===currentUser.id?m.to_user:m.from_user;if(seen[other]) return;seen[other]=1;var p=allProfiles.find(function(x){return pid(x)===other});var name=p?p.full_name:'Member';var photo=p?p.photo_url:'';var txt=m.text||'';var preview=txt.indexOf('🎤 VOICE:')===0?'🎤 Voice Note':txt.indexOf('📷 PHOTO:')===0?'📷 Photo':(txt.length>35?txt.slice(0,35)+'...':txt);html+='<div class="chatListItem" onclick="chatUser(\''+name+'\',\''+other+'\',\''+photo+'\')"><div class="avatar" style="width:48px;height:48px;font-size:18px">'+(photo?'<img src="'+photo+'">':'👤')+'</div><div style="flex:1"><b>'+name+'</b><p style="color:#999;font-size:12px">'+preview+'</p></div><span>›</span></div>'});document.getElementById('chatList').innerHTML=html||'<p style="color:#999;text-align:center;padding:10px">No chats yet.</p>'}catch(err){}}
-async function toggleVoice(){try{if(!currentUser){var s=await supabaseClient.auth.getSession();currentUser=s.data.session?.user}if(!currentChatId) return alert('Tap 💬 Chat first!');if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();document.getElementById('voiceStatus').innerText='Sending voice...';return}var stream=await navigator.mediaDevices.getUserMedia({audio:true});mediaRecorder=new MediaRecorder(stream);audioChunks=[];mediaRecorder.ondataavailable=function(e){audioChunks.push(e.data)};mediaRecorder.onstop=function(){var blob=new Blob(audioChunks,{type:'audio/webm'});var reader=new FileReader();reader.onloadend=async function(){var r=await supabaseClient.from('messages').insert({from_user:currentUser.id,to_user:currentChatId,text:'🎤 VOICE: '+reader.result});if(r.error) return alert(r.error.message);document.getElementById('voiceStatus').innerText='✅ Voice sent!';loadChatMessages()};reader.readAsDataURL(blob)};mediaRecorder.start();document.getElementById('voiceStatus').innerText='🔴 Recording... Tap 🎤 again to stop & send'}catch(err){alert(err.message)}}
-function sendPhoto(inp){try{if(!currentChatId) return alert('Tap 💬 Chat first!');var f=inp.files[0];if(!f) return;var reader=new FileReader();reader.onloadend=async function(){var r=await supabaseClient.from('messages').insert({from_user:currentUser.id,to_user:currentChatId,text:'📷 PHOTO: '+reader.result});if(r.error) return alert(r.error.message);loadChatMessages()};reader.readAsDataURL(f)}catch(err){alert(err.message)}}
-async function startCall(){document.getElementById('callBar').style.display='block';document.getElementById('callName').innerText='Calling '+currentChatName+'...';callSecs=0;callTimerInt=setInterval(function(){callSecs++;var m=String(Math.floor(callSecs/60)).padStart(2,'0');var s=String(callSecs%60).padStart(2,'0');document.getElementById('callTimer').innerText=m+':'+s},1000)}
-function endCall(){document.getElementById('callBar').style.display='none';clearInterval(callTimerInt)}
-function toggleMute(){isMuted=!isMuted;document.getElementById('muteBtn').innerText=isMuted?'🔇':'🎤'}
+async function loadChatList(){try{if(!currentUser) return;var r=await supabaseClient.from('messages').select('*').or('from_user.eq.'+currentUser.id+',to_user.eq.'+currentUser.id).order('created_at',{ascending:false}).limit(20);if(!r.data||!r.data.length){document.getElementById('chatList').innerHTML='<p style="color:#999;text-align:center">No chats yet</p>';return}var html='';r.data.forEach(function(m){var other=m.from_user===currentUser.id?m.to_user:m.from_user;html+='<div class="chatListItem" onclick="chatUser(\'Chat\',\''+other+'\',\'\')"><div class="avatar" style="width:44px;height:44px;font-size:18px">👤</div><div><b>Chat</b><p style="color:#999;font-size:12px">'+(m.text||'').substring(0,40)+'</p></div></div>'});document.getElementById('chatList').innerHTML=html}catch(e){}}
+async function loadChatMessages(){try{if(!currentUser||!currentChatId) return;var r=await supabaseClient.from('messages').select('*').or('and(from_user.eq.'+currentUser.id+',to_user.eq.'+currentChatId+'),and(from_user.eq.'+currentChatId+',to_user.eq.'+currentUser.id+')').order('created_at',{ascending:true});var box=document.getElementById('chatBox');if(!r.data||!r.data.length){box.innerHTML='<p style="color:#999;text-align:center;padding:30px">Say Hi with class! ✨</p>';return}box.innerHTML=r.data.map(function(m){return '<div class="bubble '+(m.from_user===currentUser.id?'mine':'theirs')+'">'+m.text+'</div>'}).join('');box.scrollTop=box.scrollHeight}catch(e){}}
+async function sendChat(){try{if(!currentUser){var s=await supabaseClient.auth.getSession();currentUser=s.data.session?.user}var txt=document.getElementById('msgText').value.trim();if(!txt) return;if(!currentChatId) return alert('Tap 💬 Chat on a member first!');var r=await supabaseClient.from('messages').insert({from_user:currentUser.id,to_user:currentChatId,text:txt});if(r.error) return alert(r.error.message);document.getElementById('msgText').value='';loadChatMessages();loadChatList()}catch(err){alert(err.message)}}
 </script>
-</body></html>      
+</body></html>    
