@@ -191,7 +191,8 @@ $('navDiscover').onclick=()=>showPage('discover');$('navProfile').onclick=()=>sh
 $('adminTabPay').onclick=()=>showAdminTab('pay');$('adminTabUsers').onclick=()=>showAdminTab('users');$('adminTabReports').onclick=()=>showAdminTab('reports');
 $('backBtn').onclick=()=>{$('chatOpenView').style.display='none';$('chatListView').style.display='block'};
 $('sendBtn').onclick=sendMsg;$('msgText').onkeypress=e=>{if(e.key=='Enter')sendMsg()};
-$('callBtn').onclick=startCall;$('endCallBtn').onclick=endCall;
+$('navMatches').onclick=()=>{showPage('matches');loadMatches();};
+  $('callBtn').onclick=startCall;$('endCallBtn').onclick=endCall;
 $('deleteAccountBtn').onclick=async()=>{if(!confirm('Are you SURE? Delete your TANDI account forever?'))return;let word=prompt('Type DELETE to confirm:','');if(word!=='DELETE')return alert('Cancelled');try{await remove(ref(db,'users/'+currentUser.uid));try{await deleteUser(auth.currentUser)}catch(e){}alert('Account deleted. Bye ❤️');location.reload()}catch(e){alert(e.message)}};
 $('muteBtn').onclick=()=>{muted=!muted;if(callStream)callStream.getAudioTracks().forEach(t=>t.enabled=!muted);alert(muted?'Muted 🔇':'Unmuted 🎤')};
 $('speakerBtn').onclick=()=>alert('Speaker ON 🔊');
