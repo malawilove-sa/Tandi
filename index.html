@@ -212,5 +212,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){updateMyPr
 window.addEventListener('beforeunload',()=>{if(currentUser){update(ref(db,'users/'+currentUser.uid),{online:false,lastSeen:Date.now()})}});
 
   $('deletePopup').onclick=e=>{if(e.target.id==='deletePopup')closeDeletePopup()};
-
+function formatChatDate(time){if(!time)return '';let d=new Date(time);let today=new Date();let yest=new Date();yest.setDate(today.getDate()-1);let tStr=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});if(d.toDateString()===today.toDateString())return 'Today '+tStr;if(d.toDateString()===yest.toDateString())return 'Yesterday '+tStr;return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+' '+tStr;}
 </script></body></html>    
