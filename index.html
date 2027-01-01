@@ -52,3 +52,47 @@ input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px soli
 .plan-card.best{border-color:#C9A86A}
 .match-card{background:#141414;border:1px solid #2A2A2A;border-radius:22px;padding:16px;text-align:center;margin-bottom:14px}.match-card img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #C9A86A}
 </style></head>              
+<body>
+<div class="app">
+<div id="pageGetStarted">
+<div class="auth-top"><span class="est">EST. 2026</span><button class="theme-btn" onclick="toggleTheme()">Light / Dark</button></div>
+<div class="brand"><div class="logo">TAN<span>DI</span></div><div class="tag">Where Elegance Meets Love</div></div>
+<div class="card center"><p class="sub">Find serious love in SADC. Malawi, South Africa and neighbours. 18+ Only.</p><button class="btn" onclick="showPage('auth')">Get Started</button><p class="small">By continuing you agree to Terms and Privacy.</p></div>
+</div>
+<div id="pageAuth" style="display:none">
+<div class="auth-top"><span class="est">EST. 2026</span><button class="theme-btn" onclick="toggleTheme()">Light / Dark</button></div>
+<div class="brand"><div class="logo">TAN<span>DI</span></div><div class="tag">Where Elegance Meets Love</div></div>
+<div class="card">
+<div class="tabs"><button id="tabLogin" class="active" onclick="switchAuth('login')">Login</button><button id="tabSignup" onclick="switchAuth('signup')">Sign Up</button></div>
+<div id="signupFields" style="display:none">
+<label>Full Name</label><input id="fullName" placeholder="Full Name">
+<label>Age - Must be 18+</label><input id="age" type="number" min="18" max="100" placeholder="Age 18+">
+<label>Gender</label><select id="gender"><option>Female</option><option>Male</option></select>
+<label>Country - SADC Only</label><select id="country"></select>
+<label>City</label><select id="city"></select>
+<label>Looking For</label><select id="looking"><option>Serious Relationship</option><option>Marriage</option><option>Friendship</option></select>
+<label>Photo - Tap to upload from phone</label><div class="photo-circle" id="signupPhotoCircle" onclick="document.getElementById('signupPhotoFile').click()">T</div><div class="photo-hint">Tap photo to choose from gallery</div><input type="file" id="signupPhotoFile" accept="image/*" style="display:none"><input type="hidden" id="photoUrl">
+<label>About You</label><textarea id="bio" placeholder="About you"></textarea>
+</div>
+<label>Phone</label><div class="phone-row"><select id="phoneCode"></select><input id="phoneNumber" placeholder="Phone number"></div>
+<label>Password</label><div class="pass-wrap"><input id="password" type="password" placeholder="Password"><span class="eye" onclick="togglePass()">Show</span></div>
+<button class="btn" id="authBtn" onclick="doAuth()">Login</button><div id="status"></div>
+</div>
+</div>
+<div id="pageMain" style="display:none">
+<div class="main-head"><div><div class="logo-sm">TAN<span>DI</span></div><div class="welcome" id="welcomeText">Welcome</div></div><div class="head-actions"><button class="icon-btn" onclick="showPage('notifications')">Bell <span id="bellCount"></span></button><button class="logout-btn" onclick="doLogout()">Logout</button></div></div>
+<div class="sync-banner" id="syncBanner">SADC - TANDI</div>
+<div id="pageDiscover"><div class="h2">Discover</div><div class="sub" id="discoverSub">SADC Only - 18+</div><div class="stories-box"><b>Stories</b><div class="stories" id="storiesRow"></div><div class="small" id="storyLockNote" style="display:none">Stories for Premium + Ladies</div></div><div id="discoverList"></div></div>
+<div id="pageMatches" style="display:none"><div class="h2">Matches</div><div class="sub">People who liked you and you liked</div><div id="matchList"></div></div>
+<div id="pageChats" style="display:none"><div class="h2">Chats</div><div class="sub">Your conversations</div><div id="chatList"></div></div>
+<div id="pageChatOne" style="display:none"><div class="chatHead"><button class="back-btn" onclick="showPage('chats')">&lt;</button><div class="avatar sm" id="chatAvatar">T</div><div class="chat-meta"><b id="chatName">TANDI</b><div class="online" id="chatOnline">Online</div></div><button class="icon-btn" onclick="startCall()">Call</button></div><div class="chatBox" id="chatBox"></div><div class="send-row"><input id="msgText" placeholder="Type a message"><button class="icon-btn" id="voiceBtn" onclick="toggleVoice()">Voice</button><button class="send-btn" onclick="sendMsg()">Send</button></div><div class="small" id="voiceStatus"></div></div>
+<div id="pageProfile" style="display:none"><button class="back-btn" onclick="showPage('discover')">&lt;</button><div class="h2">My Profile</div><div id="myPlanContent"></div><div id="myPlanDays"></div><label>Full Name</label><input id="pName"><label>Age - 18+</label><input id="pAge" type="number" min="18" max="100"><label>Gender</label><select id="pGender"><option>Female</option><option>Male</option></select><label>Country - SADC Only</label><select id="pCountry"></select><label>City</label><select id="pCity"></select><label>Looking For</label><select id="pLooking"><option>Serious Relationship</option><option>Marriage</option><option>Friendship</option></select><div class="photo-circle" id="pPhotoCircle" onclick="document.getElementById('pPhotoFile').click()">T</div><div class="photo-hint">Tap to choose from gallery</div><input type="file" id="pPhotoFile" accept="image/*" style="display:none"><input type="hidden" id="pPhoto"><label>About You</label><textarea id="pBio"></textarea><button class="btn" onclick="saveProfile()">Save Profile</button><div id="msgLimitInfo"></div><div class="h2">Premium</div><div id="planCards"></div><input type="hidden" id="planSelect"><label>Payment Method</label><select id="payMethod"></select><div class="pay-box" id="payInstructions"></div><label id="payRefLabel">TRANSACTION ID</label><input id="payRef" placeholder="Transaction ID / Voucher PIN"><label>Pay Phone</label><input id="payPhone" placeholder="Phone used to pay"><label>Screenshot - Tap to upload</label><input type="file" id="payShot" accept="image/*"><img id="payShotPreview" style="display:none;width:100%;border-radius:12px"><button class="btn" onclick="submitPayment()">Submit Payment</button><div id="payStatus"></div><div id="myPaymentStatusBox" style="display:none"><div id="myPaymentStatusText"></div></div><div id="myPaymentsList"></div></div>
+<div id="pageNotifications" style="display:none"><button class="back-btn" onclick="showPage('discover')">&lt;</button><div class="h2">Notifications</div><div id="notifList"></div></div>
+<div id="pageSettings" style="display:none"><button class="back-btn" onclick="showPage('discover')">&lt;</button><div class="h2">Settings</div><button class="btn" onclick="showPage('terms')">Terms and Conditions</button><br><br><button class="btn" onclick="showPage('privacy')">Privacy and Safety</button><br><br><button class="btn" onclick="showPage('profile')">My Profile</button><br><br><button class="btn" onclick="doLogout()">Logout</button></div>
+<div id="pageTerms" style="display:none"><button class="back-btn" onclick="showPage('getstarted')">&lt;</button><div class="h2">Terms and Conditions</div><p class="sub">TANDI is for adults 18+. Be respectful. No scamming, no fake profiles, no harassment. Payments verified by screenshot. Admin decision is final. Block and report anyone who breaks rules.</p></div>
+<div id="pagePrivacy" style="display:none"><button class="back-btn" onclick="showPage('settings')">&lt;</button><div class="h2">Privacy and Safety</div><p class="sub">Do not share money or passwords. Meet in public places. Block and report suspicious users. Your data is only used for matching and safety.</p></div>
+<div id="pageAdmin" style="display:none"><button class="back-btn" onclick="showPage('discover')">&lt;</button><div class="h2">Admin</div><div>Pending: <b id="statPending">0</b></div><div id="adminList"></div></div>
+<div id="upgradePopup" style="display:none"><div class="card center"><h3 id="upgradeTitle">Stories Locked</h3><p id="upgradeText"></p><button class="btn" onclick="closeUpgradeGoPremium()">Go Premium</button></div></div>
+</div>
+<nav class="nav"><button onclick="showPage('discover')">Discover</button><button onclick="showPage('matches')">Matches</button><button onclick="showPage('chats')">Chats</button><button onclick="showPage('profile')">Profile</button><button onclick="showPage('settings')">Settings</button><button id="navAdmin" style="display:none" onclick="showPage('admin')">Admin</button></nav>
+</div>
