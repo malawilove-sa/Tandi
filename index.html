@@ -1,4 +1,4 @@
-2<!DOCTYPE html>
+<!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TANDI — Where Elegance Meets Love</title>
 <link rel="manifest" href="manifest.json">
@@ -221,5 +221,4 @@ function showNotif(title,body){try{if(Notification.permission==='granted'){new N
 function watchLikeNotifs(){if(!currentUser)return;let seen={};onValue(ref(db,'likes'),s=>{let v=s.val()||{};for(let k in v){if(v[k].to===currentUser.uid&&!seen[k]){seen[k]=true;let u=allProfiles[v[k].from];if(u&&v[k].time>Date.now()-60000){showNotif('❤️ New Like on TANDI',(u.full_name||'Someone')+' liked you! Tap to chat.');}}}});}
 setInterval(()=>{if(currentUser&&!window._notifStarted){window._notifStarted=true;watchLikeNotifs();showNotif('🔔 TANDI Notifications ON','You will get alerts for new Likes + Messages.');}},5000);
 function watchMsgNotifs(){if(!currentUser)return;onValue(ref(db,'likes'),s=>{let v=s.val()||{};let ids=new Set();for(let k in v){if(v[k].from===currentUser.uid)ids.add(v[k].to);if(v[k].to===currentUser.uid)ids.add(v[k].from);}ids.forEach(id=>{if(window._msgWatched&&window._msgWatched[id])return;if(!window._msgWatched)window._msgWatched={};window._msgWatched[id]=true;let cid=[currentUser.uid,id].sort().join('_');let first=true;onValue(ref(db,'chats/'+cid),ss=>{let vv=ss.val()||{};let keys=Object.keys(vv);if(first){first=false;return;}let last=vv[keys[keys.length-1]];if(last&&last.from!==currentUser.uid&&last.time>Date.now()-60000){let u=allProfiles[last.from];showNotif('💬 New Message - '+(u?u.full_name:'TANDI'),last.text||'📷 Photo / 🎤 Voice');}});});},{onlyOnce:true});}
-setInterval(()=>{if(currentUser&&!window._msgNotifStarted){window._msgNotifStarted=true;setTimeout(()=>{watchMsgNotifs();},2000);}},6000);
 </script></body></html>    
