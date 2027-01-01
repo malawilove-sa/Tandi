@@ -1,1 +1,209 @@
-                                
+   <!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TANDI — Where Elegance Meets Love</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#C9A86A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TANDI">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{font-family:'Poppins',sans-serif;box-sizing:border-box;margin:0;padding:0}
+body{background:#080808;color:#fff;display:flex;justify-content:center}
+body.light{background:#FAF8F4;color:#1A1A1A}
+body.light .app{background:#FAF8F4}
+body.light .card{background:#fff;border-color:#EDE6D6}
+body.light .tabs{background:#F0EBE0}
+body.light input,body.light select,body.light textarea{background:#fff;color:#1A1A1A;border-color:#EDE6D6}
+body.light .prof,body.light .chatListItem,body.light .chatHead,body.light .chatBox,body.light .nav{background:#fff;border-color:#EDE6D6}
+body.light .theirs{background:#F0EBE0;color:#1A1A1A}
+body.light .back-btn{color:#000!important;background:#F0EBE0;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:700}
+body.light .chatHead b{color:#000}
+body.light .chatHead .online{color:#25D366}
+body.light .logout-btn{background:#fff;color:#000;border-color:#EDE6D6}
+body.light .icon-btn{background:#F0EBE0;color:#000;border-color:#EDE6D6}
+body.light .mini-btn{background:#F0EBE0;color:#000;border-color:#EDE6D6}
+body.light .prof p{color:#555!important}
+body.light .wa-popup{background:#fff!important;color:#000!important}
+body.light .wa-popup button{color:#000!important;border-color:#EDE6D6!important}
+.app{width:100%;max-width:430px;min-height:100vh;padding:22px 18px 100px;background:radial-gradient(600px 300px at 50% -10%,#2A2110 0%,transparent 60%),#080808}
+.auth-top{display:flex;justify-content:space-between;align-items:center}.est{font-size:10px;letter-spacing:2px;color:#C9A86A}
+.theme-btn{background:#1A1A1A;border:1px solid #C9A86A;color:#C9A86A;padding:8px 12px;border-radius:100px;cursor:pointer}
+.brand{text-align:center;margin-top:10px}.logo{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;letter-spacing:6px}.logo span,.logo-sm span{color:#C9A86A}
+.tag{color:#9A9A9A;font-size:12px;margin:8px 0 20px}.card{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,106,.25);border-radius:24px;padding:20px}
+.tabs{display:flex;background:#1A1A1A;border-radius:100px;padding:4px;margin-bottom:16px}.tabs button{flex:1;padding:11px;border:0;border-radius:100px;background:transparent;color:#888;cursor:pointer}.tabs button.active{background:linear-gradient(135deg,#E8C97A,#C9A86A);color:#000;font-weight:600}
+label{font-size:11px;letter-spacing:1px;color:#AAA;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px solid #2E2E2E;background:#141414;color:#fff;margin-bottom:12px;outline:none;font-size:15px}
+.sync-banner{background:linear-gradient(135deg,#E8C97A,#B9974F);color:#000;text-align:center;padding:11px;border-radius:14px;font-size:13px;font-weight:600;margin-bottom:14px}
+.field{margin-bottom:2px}.row{display:flex;gap:10px}.row .field{flex:1;min-width:0}.phone-row{display:flex;gap:10px}.phone-row #phoneCode{flex:0 0 132px}.phone-row #phoneNumber{flex:1}
+.pass-wrap{position:relative}.pass-wrap input{padding-right:44px}.eye{position:absolute;right:14px;top:14px;cursor:pointer;font-size:18px}
+.photo-circle{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#E8C97A,#8A6D2F);display:flex;align-items:center;justify-content:center;font-size:36px;margin:8px auto;cursor:pointer;overflow:hidden;border:3px solid #C9A86A}.photo-circle img{width:100%;height:100%;object-fit:cover}.photo-hint{color:#C9A86A;font-size:12px;font-weight:600;text-align:center}
+.btn{width:100%;padding:15px;border:0;border-radius:100px;background:linear-gradient(135deg,#E8C97A,#B9974F);color:#000;font-weight:600;font-size:15px;cursor:pointer}
+.small{text-align:center;color:#777;font-size:11px;margin-top:14px;line-height:1.6}#status{text-align:center;color:#C9A86A;font-size:12px;margin-top:12px;min-height:18px}
+.main-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.head-actions{display:flex;gap:8px}.logout-btn{background:#1A1A1A;border:1px solid #333;color:#fff;padding:8px 14px;border-radius:100px;font-size:12px;cursor:pointer}
+.logo-sm{font-family:'Playfair Display',serif;font-size:30px;font-weight:700}.welcome{font-size:11px;color:#999}.h2{font-family:'Playfair Display',serif;font-size:28px;margin:8px 0 4px}.sub{color:#999;font-size:13px;margin-bottom:16px}.loading{color:#999;text-align:center;padding:20px}.center{text-align:center}
+.prof{background:#141414;border:1px solid #2A2A2A;border-radius:22px;padding:16px;margin-bottom:14px}.profTop{display:flex;gap:14px;align-items:center}
+.avatar{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#E8C97A,#8A6D2F);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;overflow:hidden}.avatar.sm{width:44px;height:44px;font-size:18px}.avatar img{width:100%;height:100%;object-fit:cover}
+.badge{display:inline-block;background:#1E1E1E;border:1px solid #C9A86A33;color:#C9A86A;padding:4px 10px;border-radius:100px;font-size:11px;margin:3px 3px 0 0}
+.badge-female{background:#2A0A1E;border-color:#FF69B488;color:#FF9EBB}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#111;border-top:1px solid #222;display:flex;padding:10px 0 18px;z-index:99}.nav button{flex:1;background:none;border:0;color:#888;font-size:11px;cursor:pointer}.nav button.active{color:#C9A86A}.nav span{font-size:20px;display:block}
+.chatListItem{display:flex;gap:12px;align-items:center;background:#141414;border:1px solid #222;border-radius:18px;padding:12px;margin-bottom:10px;cursor:pointer}
+.chatHead{display:flex;align-items:center;gap:10px;background:#141414;border-radius:18px;padding:10px 12px;margin-bottom:10px}.chat-meta{flex:1;min-width:0}.online{font-size:11px;color:#25D366}.back-btn{background:#222;color:#fff;border:0;font-size:20px;cursor:pointer;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chatBox{background:#0B0B0B;border:1px solid #222;border-radius:22px;padding:14px;height:340px;overflow-y:auto;margin-bottom:12px}.send-row{display:flex;gap:8px;align-items:center}.send-row #msgText{margin:0;flex:1}.send-btn{background:linear-gradient(135deg,#E8C97A,#B9974F);border:0;width:52px;height:52px;border-radius:50%;font-size:18px;cursor:pointer}
+.bubble{max-width:80%;padding:10px 14px;border-radius:18px;margin-bottom:10px;font-size:14px;line-height:1.5;word-break:break-word;cursor:pointer}.mine{background:linear-gradient(135deg,#E8C97A,#B9974F);color:#000;margin-left:auto;border-bottom-right-radius:4px}.theirs{background:#222;color:#fff;border-bottom-left-radius:4px}
+.profile-status{text-align:center;color:#C9A86A;font-size:12px;margin-top:10px}
+.stories-box{background:#141414;border:1px solid #2A2A2A;border-radius:22px;padding:14px;margin-bottom:14px}
+.stories{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 6px}.story{position:relative;min-width:78px;width:78px;height:112px;border-radius:20px;overflow:hidden;cursor:pointer;flex-shrink:0;background:#222}
+.story img.cover{width:100%;height:100%;object-fit:cover}.story .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 40%,rgba(0,0,0,.85) 100%)}.story .s-avatar{position:absolute;top:6px;left:6px;width:28px;height:28px;border-radius:50%;border:2px solid #C9A86A;overflow:hidden;background:#C9A86A;display:flex;align-items:center;justify-content:center;font-size:12px}.story .s-avatar img{width:100%;height:100%;object-fit:cover}.story .s-name{position:absolute;bottom:6px;left:6px;right:6px;color:#fff;font-size:10px;font-weight:600;line-height:1.2}.story .s-plus{position:absolute;top:6px;left:6px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#E8C97A,#C9A86A);color:#000;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;border:2px solid #141414}
+.story.locked img.cover{filter:blur(8px)}
+.icon-btn{width:52px;height:52px;border-radius:50%;background:#1A1A1A;border:1px solid #333;font-size:20px;cursor:pointer;flex-shrink:0}
+.callOverlay{position:fixed;inset:0;background:#000000ee;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:999;text-align:center;padding:20px}
+.mini-btn{flex:1;padding:10px;border-radius:999px;border:1px solid #333;background:#1A1A1A;color:#fff;font-size:12px;cursor:pointer}
+.pay-box{background:#0F0F0F;border:1px dashed #C9A86A88;border-radius:14px;padding:12px;margin-bottom:12px;font-size:13px;line-height:1.6}
+.admin-card{background:#141414;border:1px solid #333;border-radius:18px;padding:14px;margin-bottom:12px}
+.plan-card{background:#0F0F0F;border:2px solid #333;border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer}
+.plan-card.selected{border-color:#C9A86A;background:#1A1405}
+.plan-card.best{border-color:#C9A86A}
+</style></head>
+<body>
+<div class="app">
+
+<!-- GET STARTED -->
+<div id="pageGetStarted">
+<div class="auth-top"><span class="est">EST. 2026</span><button class="theme-btn" onclick="toggleTheme()">Light / Dark</button></div>
+<div class="brand"><div class="logo">TAN<span>DI</span></div><div class="tag">Where Elegance Meets Love</div></div>
+<div class="card center">
+<p class="sub">Find serious love in SADC. Malawi, South Africa and neighbours.</p>
+<button class="btn" onclick="showPage('auth')">Get Started</button>
+<p class="small">By continuing you agree to our Terms and Conditions and Privacy Policy.<br><button onclick="showPage('terms')" style="background:none;border:0;color:#C9A86A;cursor:pointer">Read Terms</button></p>
+</div>
+</div>
+
+<!-- AUTH -->
+<div id="pageAuth" style="display:none">
+<div class="auth-top"><span class="est">EST. 2026</span><button class="theme-btn" onclick="toggleTheme()">Light / Dark</button></div>
+<div class="brand"><div class="logo">TAN<span>DI</span></div><div class="tag">Where Elegance Meets Love</div></div>
+<div class="card">
+<div class="tabs"><button id="tabLogin" class="active" onclick="switchAuth('login')">Login</button><button id="tabSignup" onclick="switchAuth('signup')">Sign Up</button></div>
+<div id="signupFields" style="display:none">
+<label>Full Name</label><input id="fullName" placeholder="Full Name">
+<label>Age</label><input id="age" type="number" placeholder="Age">
+<label>Gender</label><select id="gender"><option>Female</option><option>Male</option></select>
+<label>Country - SADC Only</label><select id="country"></select>
+<label>City</label><select id="city"></select>
+<label>Looking For</label><select id="looking"><option>Serious Relationship</option><option>Marriage</option><option>Friendship</option></select>
+<label>Photo URL</label><input id="photoUrl" placeholder="Paste photo link">
+<label>About You</label><textarea id="bio" placeholder="About you"></textarea>
+</div>
+<label>Phone</label>
+<div class="phone-row"><select id="phoneCode"></select><input id="phoneNumber" placeholder="Phone number"></div>
+<label>Password</label>
+<div class="pass-wrap"><input id="password" type="password" placeholder="Password"><span class="eye" onclick="togglePass()">Show</span></div>
+<button class="btn" id="authBtn" onclick="doAuth()">Login</button>
+<div id="status"></div>
+<p class="small">By continuing you agree to Terms and Privacy.</p>
+</div>
+</div>
+
+<!-- MAIN APP -->
+<div id="pageMain" style="display:none">
+<div class="main-head">
+<div><div class="logo-sm">TAN<span>DI</span></div><div class="welcome" id="welcomeText">Welcome</div></div>
+<div class="head-actions">
+<button class="icon-btn" id="bellBtn" onclick="showPage('notifications')">Bell<span id="bellCount" style="display:none"></span></button>
+<button class="logout-btn" onclick="doLogout()">Logout</button>
+</div>
+</div>
+<div class="sync-banner" id="syncBanner">SADC • TANDI</div>
+
+<div id="pageDiscover">
+<div class="h2">Discover</div><div class="sub" id="discoverSub">SADC Only</div>
+<div id="storiesBox" class="stories-box"><b>Stories</b><div class="stories" id="storiesRow"></div><div class="small" id="storyLockNote" style="display:none">Stories for Premium + Ladies</div></div>
+<div id="discoverList"></div>
+</div>
+
+<div id="pageChats" style="display:none">
+<div class="h2">Chats</div><div class="sub">Your conversations</div>
+<div id="chatList"></div>
+</div>
+
+<div id="pageChatOne" style="display:none">
+<div class="chatHead"><button class="back-btn" onclick="showPage('chats')">&lt;</button><div class="avatar sm" id="chatAvatar">T</div><div class="chat-meta"><b id="chatName">TANDI</b><div class="online" id="chatOnline">Online</div></div><button class="icon-btn" onclick="startCall()">Call</button></div>
+<div class="chatBox" id="chatBox"></div>
+<div class="send-row"><input id="msgText" placeholder="Type a message"><button class="send-btn" onclick="sendMsg()">Send</button></div>
+</div>
+
+<div id="pageProfile" style="display:none">
+<button class="back-btn" onclick="showPage('discover')">&lt;</button>
+<div class="h2">My Profile</div>
+<div id="myPlanContent"></div><div id="myPlanDays"></div><div id="planProgressWrap"><div id="planProgressBar"></div></div>
+<label>Full Name</label><input id="pName">
+<label>Age</label><input id="pAge" type="number">
+<label>Gender</label><select id="pGender"><option>Female</option><option>Male</option></select>
+<label>Country - SADC Only</label><select id="pCountry"></select>
+<label>City</label><select id="pCity"></select>
+<label>Looking For</label><select id="pLooking"><option>Serious Relationship</option><option>Marriage</option><option>Friendship</option></select>
+<div class="photo-circle" id="pPhotoCircle">T</div><div class="photo-hint">Tap to change photo</div><input id="pPhoto" placeholder="Photo URL">
+<label>About You</label><textarea id="pBio"></textarea>
+<div id="myVerifiedBadge" style="display:none">Verified</div>
+<button class="btn" onclick="saveProfile()">Save Profile</button>
+<div id="freeBanner"></div><div id="msgLimitInfo"></div><div id="limitBar"></div>
+<div class="h2">Premium</div><div id="planCards"></div><input type="hidden" id="planSelect">
+<label>Payment Method</label><select id="payMethod"></select>
+<div class="pay-box" id="payInstructions"></div>
+<label id="payRefLabel">TRANSACTION ID</label><input id="payRef" placeholder="Transaction ID / Voucher PIN">
+<label>Pay Phone</label><input id="payPhone" placeholder="Phone used to pay">
+<label>Screenshot</label><input type="file" id="payShot" accept="image/*"><img id="payShotPreview" style="display:none;width:100%;border-radius:12px">
+<button class="btn" onclick="submitPayment()">Submit Payment</button><div id="payStatus"></div>
+<div id="myPaymentStatusBox" style="display:none"><div id="myPaymentStatusText"></div></div>
+<div id="myPaymentsList"></div>
+</div>
+
+<div id="pageNotifications" style="display:none">
+<button class="back-btn" onclick="showPage('discover')">&lt;</button>
+<div class="h2">Notifications</div><div id="notifList"></div>
+</div>
+
+<div id="pageSettings" style="display:none">
+<button class="back-btn" onclick="showPage('discover')">&lt;</button>
+<div class="h2">Settings</div>
+<button class="btn" onclick="showPage('terms')">Terms and Conditions</button><br><br>
+<button class="btn" onclick="showPage('privacy')">Privacy and Safety</button><br><br>
+<button class="btn" onclick="showPage('profile')">My Profile</button><br><br>
+<button class="btn" onclick="doLogout()">Logout</button>
+</div>
+
+<div id="pageTerms" style="display:none">
+<button class="back-btn" onclick="showPage('getstarted')">&lt;</button>
+<div class="h2">Terms and Conditions</div>
+<p class="sub">TANDI is for adults 18+. Be respectful. No scamming, no fake profiles, no harassment. Payments are verified by screenshot. Admin decision is final. Block and report anyone who breaks rules.</p>
+</div>
+
+<div id="pagePrivacy" style="display:none">
+<button class="back-btn" onclick="showPage('settings')">&lt;</button>
+<div class="h2">Privacy and Safety</div>
+<p class="sub">Do not share money or passwords. Meet in public places. Block and report suspicious users. Your data is only used for matching and safety.</p>
+</div>
+
+<div id="pageAdmin" style="display:none">
+<button class="back-btn" onclick="showPage('discover')">&lt;</button>
+<div class="h2">Admin</div><div>Pending: <b id="statPending">0</b></div><div id="adminList"></div>
+</div>
+
+<div id="upgradePopup" style="display:none"><div class="card center"><h3 id="upgradeTitle">Stories Locked</h3><p id="upgradeText"></p><button class="btn" onclick="closeUpgradeGoPremium()">Go Premium</button></div></div>
+
+</div>
+
+<nav class="nav">
+<button onclick="showPage('discover')">Discover</button>
+<button onclick="showPage('chats')">Chats</button>
+<button onclick="showPage('profile')">Profile</button>
+<button onclick="showPage('settings')">Settings</button>
+<button id="navAdmin" style="display:none" onclick="showPage('admin')">Admin</button>
+</nav>
+
+</div>
+</body></html>                             
